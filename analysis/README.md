@@ -1,0 +1,138 @@
+# Analysis
+
+R code that rebuilds the figures and supplementary tables from versioned
+inputs, one script per part of the paper. Run from this directory, in order,
+after extracting `data.tar.gz` and `results.tar.gz` here (see the top-level
+README).
+
+| Script | Part of the paper | Outputs |
+|---|---|---|
+| `01--samples.R` | Samples, sequencing and controls | Supplementary Tables 1, 1c, 2 and 3; Extended Data Fig. 2 |
+| `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c |
+| `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b |
+| `04--viruses.R` | 04 Viruses | Supplementary Tables 8a–8i |
+| `05--carbon-metabolism.R` | 05 Carbon metabolism | Supplementary Tables 9, 10a and 10b |
+| `06a`–`06d` | Taxonomic turnover and functional recurrence | Fig. 2; Supplementary Tables 12c and 12d |
+| `07--supplementary-tables.R` | Supplementary workbooks | one TSV per workbook tab |
+
+## Scripts 01–05: tables by part
+
+```sh
+for s in scripts/0[1-5]--*.R; do Rscript "$s"; done
+```
+
+`--data-dir` (default: this directory, or `$SAPROPEL_DATA_DIR`) holds the
+files listed in `inputs.tsv`; `--out` is the output root (default: `output`).
+Every input is checked against its SHA-256 before use; a missing or changed
+file stops the build. Each script writes `output/<NN>-<part>/`, which must
+not exist, with:
+
+- `tables/Table_<N>_<id>.rds` and `.tsv.gz`, one pair per table, where `<N>` is the Supplementary Table number cited in the manuscript (`libs/tables.R`); tables not cited are named `<id>` only
+- `tables.tsv`: title, kind, size and inputs of each table
+- `files.tsv`: SHA-256 of every file written
+- `inputs.tsv`: the inputs used, with their SHA-256
+- `session-info.txt`
+
+A script rebuilds in memory the earlier parts it depends on (samples for all;
+damage assignments for viruses and carbon metabolism) and writes only its own
+tables. Script 01 also draws Extended Data Fig. 2 from Supplementary Table 1c
+to `figures/ed_fig2_organic_matter.pdf` and `.png`.
+
+## Scripts 06a–06d: Fig. 2
+
+```sh
+Rscript scripts/06b--module-permutation-nulls.R
+OPENBLAS_NUM_THREADS=1 Rscript scripts/06c--read-level-permutation-nulls.R
+Rscript scripts/06d--fig2-turnover-function.R
+```
+
+Each script states its inputs and outputs in its header. Helpers are in
+`libs/figures/` and the function guilds in `config/function_sets.tsv`.
+Inputs are listed with their SHA-256 in `figure-inputs.tsv`. Script 06a
+computed the damaged abundance (`results/damaged_*`) and the library table
+(`config/sample_design.tsv`) from project-wide inputs covering other cores;
+only their rows for the libraries and negative controls of this study are
+distributed, so the figure is rebuilt from script 06b. The seven sapropel
+libraries (S1, S3 and S5 two each, S6 one) are the units of comparison.
+`scripts/extra/06c-a`–`06c-d` record how the DART read-level counts were made
+from the DART output and the read mappings; set the directory variables
+they name before running them. Scripts 06b and 06c use 1000 permutations with
+fixed seeds; each script writes its input SHA-256, seeds and R version to
+`results/*_provenance.tsv`. The figure is written to
+`figures/fig2_turnover_function.pdf` and `.png`.
+
+## Script 07: supplementary workbooks
+
+```sh
+Rscript scripts/07--supplementary-tables.R
+```
+
+Reads the tables of scripts 01–05 and writes `output/supplementary-tables/`:
+`sheets/<tab>.tsv`, one per supplementary workbook tab, laid out as printed
+(title, legend, a blank line, readable headers, then rows; `libs/sheets.R`),
+and `sheets.tsv`, the table behind each tab. Values are those of the tables,
+with codes spelled out (events S1–S6/NS, host categories, damage-fit status)
+and age in ka.
+
+## Inputs
+
+`inputs.tsv` lists each input with a `kind`:
+
+- `primary`: sample and site metadata, taken as is
+- `curated`: tables compiled by the authors, taken as is and kept in
+  `curated/`
+- `pipeline_output`: products of the Snakemake workflows in `../wf/`
+- `frozen_result`: earlier analysis results that cannot be recomputed
+  exactly (see below)
+
+Recalculation starts from these files. Read mapping and gene prediction are
+not rerun here.
+
+The damage-curve fits are frozen. Their permutation p-values were computed
+without a seed, so a refit gives slightly different classes near the
+p = 0.1 cutoff. `checks/refit-damage.R` refits with a fixed seed and reports
+how many fits change class and how far the damage threshold moves.
+
+The SourceTracker2 mixing proportions are frozen for the same reason: the
+Gibbs sampling seed was not recorded.
+
+The SAP predictions and the per-genome CAZy gene counts (dbCAN consensus of
+two of three tools) are frozen per-genome results; the model and the
+annotation searches are not rerun here. The tables weight them by the
+community abundances computed here.
+
+## Tables
+
+Each table records whether it is computed here (`derived`), copied from a
+pipeline output (`passthrough`) or taken as supplied (`curated`).
+
+| Script | Tables |
+|---|---|
+| 01 Samples and controls | sample key, removed libraries, sequencing summary, control taxa, control contaminants, geochemistry, high-resolution organic matter |
+| 02 Damage and community | damage assignments, reference-level community, eukaryote damage (all libraries, paper samples, summary) |
+| 03 Source tracking | mixing proportions for the global and Mediterranean source panels, Supplementary Table 5, ranges by event, public source and comparison metagenomes (Supplementary Table 5b) |
+| 04 Viruses | viral references, iPHoP hosts (Supplementary Tables 8a, 8e, 8f, 8i), DART authentication (Supplementary Table 8c), authenticated proteins (Supplementary Table 8d), host-family counts (Supplementary Table 8g), authentication crosswalk (Supplementary Table 8h) |
+| 05 Carbon metabolism | SAP predictions of reference genomes (Supplementary Table 9), damaged-read CAZy support (Supplementary Table 10a), abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b) |
+
+## Tests
+
+```sh
+SAPROPEL_DATA_DIR=$PWD \
+SAPROPEL_EXPECTED_DIR=/path/to/expected/tables \
+SAPROPEL_SUPPLEMENT_DIR=/path/to/supplementary/workbooks \
+  Rscript -e 'testthat::test_dir("tests/testthat")'
+```
+
+Unit tests run without data. With the data, each table is compared with
+`<table id>.rds` in `SAPROPEL_EXPECTED_DIR`, and the tables printed in the
+supplementary workbooks (`sup_table_*.xlsx`) with their sheets in
+`SAPROPEL_SUPPLEMENT_DIR`. Tests whose directory is not set are skipped.
+
+## Packaging
+
+`.scripts/subset_inputs.R SOURCE DEST` restricts project-wide inputs to the
+libraries and viral references of this study, keeping kept lines byte-identical.
+`.scripts/hash_inputs.sh DATA_DIR` rewrites the SHA-256 and size columns of
+`inputs.tsv`. `.scripts/build-archives.sh SOURCE DEST` copies every file in `inputs.tsv` and
+`figure-inputs.tsv` from
+`SOURCE`, checks its SHA-256 and writes `data.tar.gz` and `results.tar.gz`.

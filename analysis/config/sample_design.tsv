@@ -1,0 +1,33 @@
+label	sample	batch	core	basin	geographic_location	layer_class	water_column	setting	sapropel	event	toc	mo_al	hs	age_ka	young	damage_gate	role	q2_contrast	used	exclusion_reason	negative_control_extraction	negative_control_library
+MED-2021-1	GeoB15103-3_2-4cm	MED-2021	GeoB15103	Eastern Mediterranean	South of Cyprus	surface	oxic	marine non-sapropel	FALSE		0.27	0.24128945082520992	5	0.675	TRUE		within-core contrast		TRUE		MED-2021-NC4	MED-2021-NL3
+MED-2021-2	GeoB15103-1_19-34cm	MED-2021	GeoB15103	Eastern Mediterranean	South of Cyprus	sapropel	oxygen-depleted	sapropel	TRUE	S1	1.58	2.0845572210957193	5	9.3	FALSE		event		TRUE		MED-2021-NC3	MED-2021-NL4
+MED-2021-6	GeoB15103-2_21-34cm	MED-2021	GeoB15103	Eastern Mediterranean	South of Cyprus	sapropel	oxygen-depleted	sapropel	TRUE	S1	1.89	1.5132313163220912	5.3	9.3	FALSE		event		TRUE		MED-2021-NC4	MED-2021-NL4
+MED-2021-7	GeoB15103-2_220-240cm	MED-2021	GeoB15103	Eastern Mediterranean	South of Cyprus	oxic marine	oxic	marine non-sapropel	FALSE		0.5	0.1707096399733693	5.9	60.235	FALSE		within-core contrast		TRUE		MED-2021-NC6	MED-2021-NL4
+MED-2022-3	GeoB15103-1_291-303cm	MED-2022	GeoB15103	Eastern Mediterranean	South of Cyprus	oxic marine	oxic	marine non-sapropel	FALSE		0.16	0.1549931028069251	5	73.15	FALSE		within-core contrast		TRUE		MED-2022-NC12	MED-2022-NL8
+MED-2022-4	GeoB15103-1_308-320cm	MED-2022	GeoB15103	Eastern Mediterranean	South of Cyprus	sapropel	oxygen-depleted	sapropel	TRUE	S3	2.33	7.818608287724785	5	77.21	FALSE		event		TRUE		MED-2022-NC12	MED-2022-NL8
+MED-2021-8	GeoB15103-2_287-298cm	MED-2021	GeoB15103	Eastern Mediterranean	South of Cyprus	sapropel	oxygen-depleted	sapropel	TRUE	S3	2.02	4.954746647288102	5.6	77.21	FALSE		event		TRUE		MED-2021-NC3	MED-2021-NL4
+MED-2021-5	GeoB15103-1_453-466cm	MED-2021	GeoB15103	Eastern Mediterranean	South of Cyprus	sapropel	oxygen-depleted	sapropel	TRUE	S5	4.34	17.987572222827865	5	121.045	FALSE		event		TRUE		MED-2021-NC6	MED-2021-NL4
+MED-2021-9	GeoB15103-2_435-455cm	MED-2021	GeoB15103	Eastern Mediterranean	South of Cyprus	sapropel	oxygen-depleted	sapropel	TRUE	S5	3.77	15.762925598991172	5.4	121.045	FALSE		event		TRUE		MED-2021-NC2	MED-2021-NL4
+MED-2022-10	GeoB15103-2_465-480cm	MED-2022	GeoB15103	Eastern Mediterranean	South of Cyprus	oxic marine	oxic	marine non-sapropel	FALSE		0.1	0.653189196250694	5.4	131.9	FALSE		within-core contrast		TRUE		MED-2022-NC12	MED-2022-NL8
+MED-2022-11	GeoB15103-2_550-567cm	MED-2022	GeoB15103	Eastern Mediterranean	South of Cyprus	sapropel	oxygen-depleted	sapropel	TRUE	S6	1.31	0.6526137179403511	5.4	173.3	FALSE		event		TRUE		MED-2022-NC12	MED-2022-NL8
+MED-2022-7	GeoB15103-2_220-240cm	MED-2022	GeoB15103		South of Cyprus						0.5			60.235	FALSE		excluded		FALSE	duplicate library of the same sample, removed in sample QC (samples_to_remove)	MED-2022-NC12	MED-2022-NL8
+MED-2021-3	GeoB15103-1_291-303cm	MED-2021	GeoB15103		South of Cyprus						0.16			73.15	FALSE		excluded		FALSE	duplicate library of the same sample, removed in sample QC (samples_to_remove)	MED-2021-NC7	MED-2021-NL4
+MED-2021-4	GeoB15103-1_308-320cm	MED-2021	GeoB15103		South of Cyprus						2.33			77.21	FALSE		excluded		FALSE	duplicate library of the same sample, removed in sample QC (samples_to_remove)	MED-2021-NC2	MED-2021-NL4
+MED-2021-10	GeoB15103-2_465-480cm	MED-2021	GeoB15103		South of Cyprus						0.1			131.9	FALSE		excluded		FALSE	duplicate library of the same sample, removed in sample QC (samples_to_remove)	MED-2021-NC6	MED-2021-NL3
+MED-2021-11	GeoB15103-2_550-567cm	MED-2021	GeoB15103		South of Cyprus						1.31			173.3	FALSE		excluded		FALSE	duplicate library of the same sample, removed in sample QC (samples_to_remove)	MED-2021-NC6	MED-2021-NL3
+MED-2021-NC1		MED-2021				negative control											negative control		FALSE		NA	MED-2021-NL2
+MED-2021-NC2		MED-2021				negative control											negative control		FALSE		NA	MED-2021-NL3
+MED-2021-NC3		MED-2021				negative control											negative control		FALSE		NA	MED-2021-NL3
+MED-2021-NC4		MED-2021				negative control											negative control		FALSE		NA	MED-2021-NL2
+MED-2021-NC5		MED-2021				negative control											negative control		FALSE		NA	MED-2021-NL3
+MED-2021-NC6		MED-2021				negative control											negative control		FALSE		NA	MED-2021-NL2
+MED-2021-NC7		MED-2021				negative control											negative control		FALSE		NA	MED-2021-NL3
+MED-2021-NC8		MED-2021				negative control											negative control		FALSE		NA	MED-2021-NL3
+MED-2021-NC9		MED-2021				negative control											negative control		FALSE		NA	MED-2021-NL3
+MED-2021-NL2		MED-2021				negative control											negative control		FALSE		NA	NA
+MED-2021-NL3		MED-2021				negative control											negative control		FALSE		NA	NA
+MED-2021-NL4		MED-2021				negative control											negative control		FALSE		NA	NA
+MED-2022-NC11		MED-2022				negative control											negative control		FALSE		NA	MED-2022-NL7
+MED-2022-NL7		MED-2022				negative control											negative control		FALSE		NA	NA
+MED-2022-NC12		MED-2022				negative control											negative control		FALSE		NA	MED-2022-NL8
+MED-2022-NL8		MED-2022				negative control											negative control		FALSE		NA	NA

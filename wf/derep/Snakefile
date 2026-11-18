@@ -1,0 +1,130 @@
+import os
+
+FASTQ_DIR = config["fastq_dir"]
+OUT_DIR = config["out_dir"]
+TMP_DIR = config["tmp_dir"]
+FQDUP = config.get("fqdup_bin", "fqdup")
+MEM = config.get("sort_max_memory", "120G")
+THREADS = config.get("threads", 8)
+
+SAMPLES = [f.replace(".fq.gz", "") for f in os.listdir(FASTQ_DIR) if f.endswith(".fq.gz")]
+
+rule all:
+    input:
+        expand(os.path.join(OUT_DIR, "{sample}.derep.fq.gz"), sample=SAMPLES),
+        expand(os.path.join(OUT_DIR, "{sample}.clusters.tsv.gz"), sample=SAMPLES),
+
+rule extend:
+    input:
+        os.path.join(FASTQ_DIR, "{sample}.fq.gz")
+    output:
+        temp(os.path.join(TMP_DIR, "{sample}", "{sample}.extended.fq.gz"))
+    params:
+        fqdup   = FQDUP,
+        tmp     = lambda wc: os.path.join(TMP_DIR, wc.sample),
+        out     = OUT_DIR,
+    log:
+        "logs/{sample}.extend.log"
+    threads: THREADS
+    resources:
+        mem_mb  = 200000,
+        runtime = 240,
+    shell:
+        """
+        mkdir -p {params.tmp} {params.out}
+        {params.fqdup} extend \
+            -i {input} \
+            -o {output} \
+            --threads {threads} \
+            --no-damage \
+            2> {log}
+        """
+
+# Sort merged and extended in the same job sequentially → identical chunk boundaries
+rule sort_both:
+    input:
+        merged   = os.path.join(FASTQ_DIR, "{sample}.fq.gz"),
+        extended = os.path.join(TMP_DIR, "{sample}", "{sample}.extended.fq.gz"),
+    output:
+        merged   = temp(os.path.join(TMP_DIR, "{sample}", "{sample}.merged.sorted.fq.gz")),
+        extended = temp(os.path.join(TMP_DIR, "{sample}", "{sample}.extended.sorted.fq.gz")),
+    params:
+        fqdup   = FQDUP,
+        mem     = MEM,
+        tmp     = lambda wc: os.path.join(TMP_DIR, wc.sample),
+    log:
+        merged   = "logs/{sample}.sort_merged.log",
+        extended = "logs/{sample}.sort_extended.log",
+    threads: THREADS
+    resources:
+        mem_mb  = 130000,
+        runtime = 360,
+    shell:
+        """
+        {params.fqdup} sort \
+            -i {input.merged} \
+            -o {output.merged} \
+            --max-memory {params.mem} \
+            -p {threads} \
+            -t {params.tmp} \
+            --fast \
+            2> {log.merged}
+        {params.fqdup} sort \
+            -i {input.extended} \
+            -o {output.extended} \
+            --max-memory {params.mem} \
+            -p {threads} \
+            -t {params.tmp} \
+            --fast \
+            2> {log.extended}
+        """
+
+rule derep_pairs:
+    input:
+        merged   = os.path.join(TMP_DIR, "{sample}", "{sample}.merged.sorted.fq.gz"),
+        extended = os.path.join(TMP_DIR, "{sample}", "{sample}.extended.sorted.fq.gz"),
+    output:
+        merged   = temp(os.path.join(TMP_DIR, "{sample}", "{sample}.pairs_deduped.merged.fq.gz")),
+        extended = temp(os.path.join(TMP_DIR, "{sample}", "{sample}.pairs_deduped.extended.fq.gz")),
+        clusters = temp(os.path.join(TMP_DIR, "{sample}", "{sample}.pairs_clusters.tsv.gz")),
+    params:
+        fqdup   = FQDUP,
+    log:
+        "logs/{sample}.derep_pairs.log"
+    threads: 2
+    resources:
+        mem_mb  = 200000,
+        runtime = 180,
+    shell:
+        """
+        {params.fqdup} derep_pairs \
+            -n {input.merged} \
+            -e {input.extended} \
+            -o-non {output.merged} \
+            -o-ext {output.extended} \
+            -c {output.clusters} \
+            2> {log}
+        """
+
+rule derep:
+    input:
+        os.path.join(TMP_DIR, "{sample}", "{sample}.pairs_deduped.merged.fq.gz")
+    output:
+        fq       = os.path.join(OUT_DIR, "{sample}.derep.fq.gz"),
+        clusters = os.path.join(OUT_DIR, "{sample}.clusters.tsv.gz"),
+    params:
+        fqdup   = FQDUP,
+    log:
+        "logs/{sample}.derep.log"
+    threads: 2
+    resources:
+        mem_mb  = 200000,
+        runtime = 120,
+    shell:
+        """
+        {params.fqdup} derep \
+            -i {input} \
+            -o {output.fq} \
+            -c {output.clusters} \
+            2> {log}
+        """

@@ -1,0 +1,12 @@
+input_id	path	sha256	bytes	kind	description
+sample_design	config/sample_design.tsv	0db9f37a816fea683b6801a3e4b294a36eb58468480089dc1a893f6e857376ce	5141	frozen_result	Libraries of this study and their role in Fig. 2 (event, within-core contrast, excluded, control)
+function_sets	config/function_sets.tsv	100c2c04202a8e9b9bf007feace211e9c802aa976843ec4b3dd9708bca997b8e	1382	curated	Function guilds: KEGG modules per guild and completeness rule
+geochemistry_compilation	curated/geochemistry.tsv	3565ef64f6349f0ba7f8c2bf857acecb5d9ce74e11c438bd1d23e955ce395b11	982	curated	Geochemistry compilation (Supplementary Table 1), SST by library
+abundance_damaged	results/damaged_abundance.tsv.gz	4c327bd678c7408ba9f7298a4b9a7364427a35c66a45c1ce1e4ff05c3162ce74	147784	frozen_result	Damaged and non-damaged prokaryote abundance per reference for the GeoB15103 libraries (script 06a)
+read_table	results/damaged_read_table.tsv	f0e01fdfe83b2a91b30954238f768ac6650cd572140289cc71fb36c1deba0645	4534	frozen_result	Reads and references per library and negative control (script 06a)
+sample_settings	results/damaged_samples.tsv	05ed7ad517260d2f67e5c04d32479f180ab0309ea1694ee0ffddcce33a10a42d	1887	frozen_result	Per-library settings, age, TOC, Mo/Al and porewater sulphide (script 06a)
+taxonomy_clean	results/taxonomy_clean_noeuk.tsv.gz	2fd967e8a0dc1e630ad2eaf3088befd2b73a011b14b520597164bda0d8c2b57f	7300666	frozen_result	LCA taxonomy of prokaryote references per library, eukaryotes removed
+kegg_modules_gtdb	data/taxonomy/kegg/modules-gtdb207-rep.tsv.gz	34baba4fd07231c0791dfb5d05fe89cb689351bd24968d569efb038da38df74c	980228811	pipeline_output	KEGG module completeness of GTDB r207 representative genomes
+kegg_modules_other	data/taxonomy/kegg/modules-non-gtdb207-rep.tsv.gz	131540ed717404fc6e0f566092beeb8518f8b2fb52a81db1a16d76b7df676e87	51649291	pipeline_output	KEGG module completeness of the other reference genomes
+dart_ref_ko_counts	data/function/dart-read-ref-ko-20261108/dart_ref_ko_counts.tsv.gz	e654dc9704490a69b4ae716d74da84a77527da5a40fe5c393f4b26e262f09cc2	59662139	pipeline_output	DART KEGG calls on reads joined to the reference each read mapped to; counts per library, reference, KO and damage (scripts/extra/06c-a to 06c-c)
+dart_ko_modules	data/function/dart-read-ref-ko-20261108/ko_modules.tsv	e3631fbd6336e11d652b9f09968dcefb5292275496e865a1276d551bf9fc6504	49836	pipeline_output	KO to KEGG module map from the DART hits (scripts/extra/06c-d)

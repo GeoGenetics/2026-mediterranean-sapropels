@@ -1,0 +1,95 @@
+# Settings of the study run. Replace the /path/to placeholders.
+
+# Paths
+wdir: /path/to/workdir
+sdir: /path/to/reads
+rdir: /path/to/results
+sample_file_read: /path/to/samples.tsv
+tp_bowtie2_tmp: /path/to/tmp
+
+# Database (tax-db archive)
+bowtie2_tp_db: /path/to/tax-db/db/bowtie2/hires-organelles-viruses-smags
+tp_sizes: /path/to/tax-db/misc/genomes.len.map
+tp_acc2tax: /path/to/tax-db/taxonomy/acc2taxid.map.gz
+tp_names: /path/to/tax-db/taxonomy/names.dmp
+tp_nodes: /path/to/tax-db/taxonomy/nodes.dmp
+ngsdmg_acc2tax: /path/to/tax-db/taxonomy/acc2taxid.map.gz
+ngsdmg_names: /path/to/tax-db/taxonomy/names.dmp
+ngsdmg_nodes: /path/to/tax-db/taxonomy/nodes.dmp
+
+# Binaries
+awk_bin: mawk
+seqkit_bin: seqkit
+rename_bin: rename.sh
+loglog_bin: loglog.sh
+tadpole_bin: tadpole.sh
+vsearch_bin: vsearch
+bowtie2_bin: bowtie2
+samtools_bin: samtools
+picard_jar: /path/to/picard.jar
+filter_bam_bin: filterBAM
+ngsdmg_bin: metaDMG-cpp
+
+# Parameters
+bowtie2_tp_threads: 24
+conservative: t
+derep_parms: --strand both --sizeout --fastaout -
+derep_reads: true
+ecc: t
+ecco: f
+extend_reads: true
+ibb: f
+loglog_bits: 16
+loglog_hashes: 3
+loglog_seed: 1234
+loglog_table_cap: 0.5
+maxmem: '214748364800'
+ngsdmg_doboot: 1
+ngsdmg_edit_dist_max: 10000
+ngsdmg_edit_dist_min: 0
+ngsdmg_fix_ncbi: 0
+ngsdmg_lca_rank: genus
+ngsdmg_lib: ds
+ngsdmg_minlen: 30
+ngsdmg_nbootstrap: 20
+ngsdmg_nopt: 5
+ngsdmg_positions: 25
+ngsdmg_seed: 1234
+ngsdmg_showfits: 2
+ngsdmg_sim_score_high: 1.0
+ngsdmg_sim_score_low: 0
+ngsdmg_threads: 2
+ngsdmg_weight_type: 1
+picard_java_opts: -Xms2g -Xmx100g
+picard_max_records_in_ram: 25000000
+prefilter: 0
+profiling_data_input: [standard]
+read_derep_threads: 8
+read_extension_threads: 32
+read_minlen: 30
+read_rename_threads: 16
+remove_bam: true
+remove_fastq: true
+rename_parms: addunderscore=f overwrite=t
+rename_reads: false
+samtools_sort_parms: -m 8G
+samtools_view_parms: -F 4 -b
+seqkit_threads: 16
+tadpole_k: 17
+tadpole_length: 100
+tadpole_memory: 300G
+tadpole_mode: extend
+tp_bowtie2_k: [1000]
+tp_bowtie2_parms: '-D 15 -R 2 -N 1 -L 22 -i S,1,1.15 --np 1 --mp "1,1" --rdg "0,1" --rfg "0,1" --score-min "L,0,-0.1" --no-unal'
+tp_extra: -a 90 --read-length-freqs --read-hits-count --include-low-detection --min-breadth 0.01
+tp_filter_read_ani: ['94']
+tp_filter_reassign_nreads: 3
+tp_filter_sort_mem: 8G
+tp_lca_rank: genus
+tp_norm_scale: 1M
+tp_reassign_filter_entropy: 0.6
+tp_reassign_n_iters: 0
+tp_reassign_read_ani: 92
+tp_reassign_threads: 12
+trimends: 9
+use_vsearch: true

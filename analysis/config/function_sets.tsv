@@ -1,0 +1,10 @@
+set	function	group	ids	carrier_rule	completeness_min	genes	source
+guild	oxygenic_photosynthesis	Photosynthesis	M00611	module gate	0.9		module gate of the reference-genome guild screen, without the figure genus filter
+guild	anoxygenic_photosynthesis	Photosynthesis	M00612	module gate	0.9		module gate of the reference-genome guild screen, without the figure genus filter
+guild	nitrogen_fixation	Nitrogen	M00175	module gate	0.6	K02586|K02591	module gate of the reference-genome guild screen, without the figure genus filter
+guild	nitrification	Nitrogen	M00528	module gate	0.5	K10944	module gate of the reference-genome guild screen, without the figure genus filter
+guild	denitrification	Nitrogen	M00529	module gate	0.75	K15864|K00368|K00376	module gate of the reference-genome guild screen, without the figure genus filter
+guild	nitrate_reduction	Nitrogen	M00530	module gate	0.9		module gate of the reference-genome guild screen, without the figure genus filter
+guild	assimilatory_nitrate_reduction	Nitrogen	M00531	module gate	0.9		module gate of the reference-genome guild screen, without the figure genus filter
+guild	sulfate_reduction	Sulfur	M00596	module gate	0.9		module gate of the reference-genome guild screen, without the figure genus filter
+guild	methanogenesis	Methane	W00013	module gate	1		module gate of the reference-genome guild screen, without the figure genus filter

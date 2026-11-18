@@ -1,0 +1,89 @@
+import numpy as np
+import pandas as pd
+from snakemake.utils import min_version
+
+min_version("6.0.0")
+
+def get_md5sum(x):
+    import hashlib
+    return hashlib.md5(x.encode("utf-8")).hexdigest()[:10]
+
+workdir: config["wdir"]
+
+# --- Sample table ---
+sample_table_read = pd.read_table(config["sample_file_read"], sep="\t", lineterminator="\n")
+if "study_type" not in sample_table_read.columns:
+    sample_table_read["study_type"] = "ancient"
+if "libprep" not in sample_table_read.columns:
+    sample_table_read["libprep"] = "double"
+sample_table_read = sample_table_read.drop_duplicates(subset="label", keep="first").dropna()
+sample_table_read["short_label"] = sample_table_read.apply(
+    lambda row: get_md5sum(row.label), axis=1)
+sample_table_read.set_index("short_label", inplace=True)
+sample_label_read = sample_table_read.index.values
+
+# --- Rule all ---
+rule all:
+    input:
+        # DART predict
+        expand(config["rdir"] + "/dart-predict/{smp}.faa", smp=sample_label_read),
+        # KEGG: hits + damage + anvio modules
+        expand(config["rdir"] + "/dart-kegg/{smp}.hits.tsv.gz", smp=sample_label_read),
+        expand(config["rdir"] + "/dart-kegg-damage/{smp}.protein_damage.tsv", smp=sample_label_read),
+        expand(config["rdir"] + "/dart-kegg-damage/{smp}.anvio_ko.tsv.gz", smp=sample_label_read),
+        expand(config["rdir"] + "/dart-kegg-anvio-damaged/{smp}_modules.txt", smp=sample_label_read),
+        # dbCAN: hits + damage
+        expand(config["rdir"] + "/dart-dbcan/{smp}.hits.tsv.gz", smp=sample_label_read),
+        expand(config["rdir"] + "/dart-dbcan-damage/{smp}.protein_damage.tsv", smp=sample_label_read),
+        # Viral (IMG/VR): hits + damage
+        expand(config["rdir"] + "/dart-viral/{smp}.hits.tsv.gz", smp=sample_label_read),
+        expand(config["rdir"] + "/dart-viral-damage/{smp}.protein_damage.tsv", smp=sample_label_read),
+        expand(config["rdir"] + "/dart-viral-damage/{smp}.gene_summary.tsv", smp=sample_label_read),
+        expand(config["rdir"] + "/dart-viral-damage/{smp}/viral_emi.functional.tsv", smp=sample_label_read),
+        expand(config["rdir"] + "/dart-dbcan-damage/{smp}.gene_summary.tsv", smp=sample_label_read),
+
+# --- DART predict: reads directly from fqdup derep output ---
+rule dart_predict:
+    """Predict genes from reads using DART — input: fqdup derep fastq"""
+    input:
+        reads=lambda wc: config["sdir"] + "/" + sample_table_read.file[wc.smp],
+    output:
+        faa=config["rdir"] + "/dart-predict/{smp}.faa",
+        gff=config["rdir"] + "/dart-predict/{smp}.gff",
+        agd=config["rdir"] + "/dart-predict/{smp}.agd",
+        summary=config["rdir"] + "/dart-predict/{smp}.json",
+    threads: config.get("dart_threads", 16)
+    params:
+        dart_bin=config["dart_bin"],
+        rdir=config["rdir"] + "/dart-predict",
+        wdir=config["wdir"],
+        domain=config.get("dart_domain", "gtdb"),
+    log:
+        config["rdir"] + "/logs/dart-predict/{smp}.dart-predict.log",
+    benchmark:
+        config["rdir"] + "/benchmarks/dart-predict/{smp}.dart-predict.bmk"
+    message:
+        """--- DART predict: {wildcards.smp}"""
+    shell:
+        """
+        mkdir -p {params.rdir}
+        cd {params.rdir}
+
+        {params.dart_bin} predict \
+            -i {input.reads} \
+            -o {output.gff} \
+            --fasta-aa-masked {output.faa} \
+            --damage-index {output.agd} \
+            --summary {output.summary} \
+            --domain {params.domain} \
+            --adaptive \
+            --threads {threads} \
+            -v 2>&1 | tee {log}
+
+        cd {params.wdir}
+        """
+
+# --- DART MMseqs2 search + damage annotation ---
+include: "rules/dart-mmseqs-search.smk"
+include: "rules/dart-damage-annotate.smk"
+include: "rules/dart-anvio.smk"

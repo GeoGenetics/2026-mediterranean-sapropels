@@ -1,0 +1,226 @@
+import glob
+import pandas as pd
+from snakemake.utils import validate, min_version
+import numpy as np
+
+
+def get_md5sum(x):
+    import hashlib
+
+    return hashlib.md5(x.encode("utf-8")).hexdigest()[:10]
+
+
+"""
+Author: A. Fernandez-Guerra
+Affiliation: Lundbeck Foundation GeoGenetics Centre
+Aim: Taxonomic profiling of ancient samples
+Run: snakemake   -s Snakefile
+"""
+#
+##### set minimum snakemake version #####
+min_version("6.0.0")
+
+# configfile: "config/config.yaml"
+# report: "report/workflow.rst"
+
+# This should be placed in the Snakefile.
+
+"""
+Working directory
+"""
+
+
+workdir: config["wdir"]
+
+
+# message("The current working directory is " + WDIR)
+
+"""
+ The list of samples to be processed
+"""
+
+
+# files = pd.read_csv(config['sample_file'], sep = '\t')
+
+# #SAMPLES, = glob_wildcards(config['wdir'] + "/data/" + config['exp'] + "/{smp}.fq.gz")
+# SAMPLES = list(files.label.unique())
+# FILES = list(files.file.unique())
+
+# Check if config["rename_reads"] exists. If not, set it to False.
+
+# Check if config["rename_reads"] exists. If not, set it to False.
+if "rename_reads" not in config:
+    config["rename_reads"] = True
+elif config["rename_reads"] == "":
+    config["rename_reads"] = True
+
+if not isinstance(config["rename_reads"], bool):
+    raise ValueError("The parameter rename_reads only can be 'True' or 'False'")
+    exit(1)
+
+sample_table_read = pd.read_table(
+    config["sample_file_read"], sep="\t", lineterminator="\n"
+)
+
+# let's check that the basic columns are present
+if not all(item in sample_table_read.columns for item in ["label", "file"]):
+    raise ValueError("The sample table must contain the columns 'label' and 'file'")
+    exit(1)
+
+# By default all studies are treated as ancient
+if not "study_type" in sample_table_read.columns:
+    sample_table_read["study_type"] = "ancient"
+
+# Check if element in column is different from list, if not exit with error
+if not all(item in ["ancient", "modern"] for item in sample_table_read.study_type):
+    raise ValueError("The column 'study_type' must contain only 'ancient' or 'modern'")
+    exit(1)
+
+# if derep_reads is not present, set it to True
+true_or_false_cond = [True, False]
+if "derep_reads" in config:
+    if not config["derep_reads"] in true_or_false_cond:
+        raise ValueError("The parameter derep_reads only can be 'True' or 'False'")
+        exit(1)
+else:
+    config["derep_reads"] = True
+
+if config["derep_reads"] is True:
+    sample_table_read["derep_reads"] = "TRUE"
+elif config["derep_reads"] is False:
+    sample_table_read["derep_reads"] = "FALSE"
+
+# if derep_reads is not present, set it to True
+if "use_vsearch" in config:
+    if not config["use_vsearch"] in true_or_false_cond:
+        raise ValueError("The parameter derep_reads only can be 'True' or 'False'")
+        exit(1)
+else:
+    config["use_vsearch"] = False
+
+if config["use_vsearch"] is True:
+    config["use_vsearch"] = "TRUE"
+elif config["use_vsearch"] is False:
+    config["use_vsearch"] = "FALSE"
+
+# If extend_reads is not present, set it to True
+extend_reads_cond = [True, False, "auto"]
+if "extend_reads" in config:
+    if not config["extend_reads"] in extend_reads_cond:
+        raise ValueError(
+            "The parameter extend_reads only can be 'True', 'False' or 'auto'"
+        )
+        exit(1)
+else:
+    config["extend_reads"] = True
+
+# Let's check if we extend or not based on the column study_type
+if config["extend_reads"] is True:
+    sample_table_read["extend_reads"] = "TRUE"
+elif config["extend_reads"] is False:
+    sample_table_read["extend_reads"] = "FALSE"
+else:
+    sample_table_read["extend_reads"] = np.where(
+        sample_table_read["study_type"] == "ancient", "TRUE", "FALSE"
+    )
+
+if not "libprep" in sample_table_read.columns:
+    sample_table_read["libprep"] = "double"
+
+sample_table_read = sample_table_read.drop_duplicates(
+    subset="label", keep="first", inplace=False
+)
+sample_table_read = sample_table_read.dropna()
+
+if not "short_label" in sample_table_read.columns:
+    sample_table_read["short_label"] = sample_table_read.apply(
+        lambda row: get_md5sum(row.label), axis=1
+    )
+sample_table_read.set_index("short_label", inplace=True)
+sample_label_dict_read = sample_table_read.to_dict()["label"]
+sample_label_read = sample_table_read.index.values
+
+
+# Should we remove big BAM file after mapping
+if "remove_bam" not in config:
+    config["remove_bam"] = False
+elif config["remove_bam"] == "":
+    config["remove_bam"] = False
+
+
+if not isinstance(config["remove_bam"], bool):
+    raise ValueError("The parameter remove_bam only can be 'True' or 'False'")
+    exit(1)
+
+if config["remove_bam"] is True:
+    config["remove_bam"] = "TRUE"
+elif config["remove_bam"] is False:
+    config["remove_bam"] = "FALSE"
+
+# Should we remove dereplicated fastq file after mapping
+if "remove_fastq" not in config:
+    config["remove_fastq"] = False
+elif config["remove_fastq"] == "":
+    config["remove_fastq"] = False
+
+
+if not isinstance(config["remove_fastq"], bool):
+    raise ValueError("The parameter remove_fastq only can be 'True' or 'False'")
+    exit(1)
+
+if config["remove_fastq"] is True:
+    config["remove_fastq"] = "TRUE"
+elif config["remove_fastq"] is False:
+    config["remove_fastq"] = "FALSE"
+
+valid_fastq_input = ["raw", "standard"]
+if not (set(config["profiling_data_input"]).issubset(set(valid_fastq_input))):
+    raise ValueError(
+        "The parameter profiling_data_input only can be 'raw' or 'standard'"
+    )
+    exit(1)
+
+if "profiling_data_input" not in config:
+    config["profiling_data_input"] = ["standard"]
+elif config["profiling_data_input"] == "":
+    config["profiling_data_input"] = ["standard"]
+
+
+rule all:
+    input:
+        expand(
+            config["rdir"] + "/stats/all.stats-{step}-summary.tsv.gz",
+            step=["initial", "extension", "derep"],
+        ),
+        expand(
+            config["rdir"]
+            + "/taxonomic-profiling-reassign-summary/{indata}/k{tp_bowtie2_k}/{read_ani}/tp-{what}.summary.tsv.gz",
+            what=["mapping", "lca"],
+            read_ani=config["tp_filter_read_ani"],
+            indata=config["profiling_data_input"],
+            tp_bowtie2_k=config["tp_bowtie2_k"],
+        ),
+        expand(
+            config["rdir"]
+            + "/taxonomic-profiling-reassign-damage-lca/{indata}/k{tp_bowtie2_k}/{read_ani}/tp-damage.tsv.gz",
+            read_ani=config["tp_filter_read_ani"],
+            indata=config["profiling_data_input"],
+            tp_bowtie2_k=config["tp_bowtie2_k"],
+        ),
+
+
+"""
+##### load rules #####
+"""
+
+
+include: "rules/read-rename.smk"
+include: "rules/stats-initial.smk"
+include: "rules/stats-summary-reads.smk"
+include: "rules/read-extension.smk"
+include: "rules/read-derep.smk"
+include: "rules/taxonomic-profiling-mapping.smk"
+include: "rules/taxonomic-profiling-reassign-filtering.smk"
+include: "rules/taxonomic-profiling-reassign-filtering-summary.smk"
+include: "rules/taxonomic-profiling-damage-lca.smk"
+include: "rules/taxonomic-profiling-damage-lca-summary.smk"

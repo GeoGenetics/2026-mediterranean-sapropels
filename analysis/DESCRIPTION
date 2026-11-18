@@ -1,0 +1,24 @@
+Package: mediterraneansapropels
+Title: Analysis Code for the Mediterranean Sapropel sedaDNA Study
+Version: 0.1.0
+Description: Recomputes the supplementary tables and figure panels of the
+    study from versioned pipeline outputs. Not intended for installation;
+    the DESCRIPTION records dependencies.
+Depends: R (>= 4.2.2)
+Imports:
+    cli (>= 3.6.2),
+    digest (>= 0.6.34),
+    dplyr (>= 1.1.0),
+    janitor (>= 2.2.0),
+    purrr (>= 1.0.0),
+    readr (>= 2.1.0),
+    readxl (>= 1.4.5),
+    sessioninfo (>= 1.2.2),
+    stringr (>= 1.5.0),
+    tibble (>= 3.2.0),
+    tidyr (>= 1.3.0)
+Suggests:
+    testthat (>= 3.1.8),
+    withr (>= 3.0.2)
+Config/testthat/edition: 3
+Encoding: UTF-8

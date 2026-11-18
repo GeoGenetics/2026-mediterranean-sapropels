@@ -1,0 +1,8 @@
+# Settings of the study run. Replace the /path/to placeholders.
+# fastq_dir holds the renamed reads of the taxonomy workflow (results/read-renamed/<label>.fq.gz).
+fastq_dir: /path/to/read-renamed
+out_dir: /path/to/derep
+tmp_dir: /path/to/tmp
+fqdup_bin: fqdup
+sort_max_memory: 120G
+threads: 8

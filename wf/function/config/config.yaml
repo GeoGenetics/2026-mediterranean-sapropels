@@ -1,0 +1,37 @@
+# Settings of the study run. Replace the /path/to placeholders.
+
+# Paths
+wdir: /path/to/workdir
+sdir: /path/to/derep-reads
+rdir: /path/to/results
+sample_file_read: /path/to/samples.tsv
+
+# Databases
+kegg_db: /path/to/kegg/kegg_genes-i0.9-c0.8
+kegg_gene_list: /path/to/kegg/ko_genes.list
+dbcan_db: /path/to/dbcan/CAZyDB.08062022
+viral_db: /path/to/imgvr/IMGVR_all_proteins-high_confidence_derepG
+vtml20_matrix: /path/to/VTML20.out
+
+# Binaries
+dart_bin: dart
+mmseqs_bin: mmseqs
+
+# Parameters
+annotation_source: KEGGgenes
+anvi_estimate_extra_parms: ''
+anvio_threads: 4
+damage_auto_calibrate: true
+damage_mem_mb: 245760
+damage_min_breadth: 0.1
+damage_min_depth: 0
+damage_min_positional_score: 0.5
+damage_min_reads: 3
+damage_preset: ''
+damage_threads: 8
+damage_threshold: 0.5
+dart_domain: gtdb
+dart_min_seq_id: '0.5'
+dart_threads: 16
+mmseqs2_threads: 16
+prior_ancient: 0.1
