@@ -1,4 +1,4 @@
-for (file in c("ed-fig3.R", "fig1.R", "fig5.R")) source(test_path("..", "..", "libs", "figures", file))
+for (file in c("ed-fig3.R", "ed-fig4.R", "fig1.R", "fig5.R")) source(test_path("..", "..", "libs", "figures", file))
 
 test_that("Extended Data Fig. 3 plots every query run against every category", {
   tables <- built_tables()
@@ -46,4 +46,11 @@ test_that("Fig. 5 reference shares add up to the references of each sample", {
   shares <- reference_shares(references, group, min_share = 0.01)
   expect_equal(summarise(shares, n = sum(references), .by = sample)$n, c(3, 1))
   expect_setequal(shares$group[shares$sample == "a"], c("x", "y", "Other"))
+})
+
+test_that("event_runs breaks lines at a missing sapropel", {
+  lfc <- tibble::tibble(species = c("a", "a", "a", "b", "b"), event = c("S1", "S6", "S3", "S5", "S3"))
+  runs <- event_runs(lfc, "species")
+  expect_equal(n_distinct(runs$run[runs$species == "a"]), 2)
+  expect_equal(n_distinct(runs$run[runs$species == "b"]), 1)
 })

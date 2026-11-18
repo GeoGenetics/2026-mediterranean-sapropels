@@ -65,7 +65,7 @@ outputs and tests.
 | `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c; Fig. 1a,b |
 | `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Fig. 1d; Extended Data Fig. 3 |
 | `04--viruses.R` | Viruses | Supplementary Tables 8a–8i; Fig. 5a, b and d |
-| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 9, 10a and 10b; Figs 3 and 4 |
+| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 9, 10a and 10b; Figs 3 and 4; Extended Data Figs 4 and 5 |
 | `06a--damaged-abundance.R` | Taxonomic turnover and functional recurrence | damaged prokaryote abundance per library (outputs distributed, see below) |
 | `06b--module-permutation-nulls.R` | | KEGG module trait-label permutation tests and event-pair distances (Supplementary Table 12c) |
 | `06c--read-level-permutation-nulls.R` | | read-level (DART KEGG) version of the 06b tests (Supplementary Table 12d) |

@@ -11,7 +11,7 @@ README).
 | `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c; Fig. 1a,b |
 | `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Fig. 1d; Extended Data Fig. 3 |
 | `04--viruses.R` | Viruses | Supplementary Tables 8a–8i; Fig. 5a, b and d |
-| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 9, 10a and 10b; Figs 3 and 4 |
+| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 9, 10a and 10b; Figs 3 and 4; Extended Data Figs 4 and 5 |
 | `06a`–`06d` | Taxonomic turnover and functional recurrence | Fig. 2; Supplementary Tables 12c and 12d |
 | `07--supplementary-tables.R` | Supplementary workbooks | one TSV per workbook tab |
 
@@ -44,7 +44,9 @@ Fig. 1d (`figures/fig1d_sourcetracker`) and Extended Data Fig. 3
 DV-Chl a/Chl a panels of Fig. 3 (`figures/fig3_photosynthesis` and
 `figures/fig3_chlorophyll_ratio`), and the nitrogen-fixer, heterocyst glycolipid and
 d15N panels of Fig. 4 (`figures/fig4_nitrogen_fixers`,
-`figures/fig4_heterocyst_glycolipids` and `figures/fig4_glycolipids_d15n`). Script 04 draws Fig. 5a, b and d
+`figures/fig4_heterocyst_glycolipids` and `figures/fig4_glycolipids_d15n`), and the
+trajectory panels of Extended Data Figs 4 and 5 (`figures/ed_fig4a`–`d_*` and
+`figures/ed_fig5a`–`d_*`). Script 04 draws Fig. 5a, b and d
 (`figures/fig5a_viral_references`, `figures/fig5b_viral_hosts` and
 `figures/fig5d_viral_gene_functions`). Each figure is written as PDF and PNG.
 The samples in Figs 1 and 5 are ordered by Ward clustering of their community
@@ -124,7 +126,7 @@ pipeline output (`passthrough`) or taken as supplied (`curated`).
 | 02 Damage and community | damage assignments, reference-level community, eukaryote damage (all libraries, paper samples, summary) |
 | 03 Source tracking | mixing proportions for the global and Mediterranean source panels, Supplementary Table 5, ranges by event, public source and comparison metagenomes (Supplementary Table 5b), Extended Data Fig. 3 |
 | 04 Viruses | viral references, iPHoP hosts (Supplementary Tables 8a, 8e, 8f, 8i), DART authentication (Supplementary Table 8c), authenticated proteins (Supplementary Table 8d), host-family counts (Supplementary Table 8g), authentication crosswalk (Supplementary Table 8h), Fig. 5a, b and d |
-| 05 Carbon metabolism | SAP predictions of reference genomes (Supplementary Table 9), damaged-read CAZy support (Supplementary Table 10a), abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b), Figs 3 and 4 |
+| 05 Carbon metabolism | SAP predictions of reference genomes (Supplementary Table 9), damaged-read CAZy support (Supplementary Table 10a), abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b), Figs 3 and 4, Extended Data Figs 4 and 5 |
 
 ## Tests
 

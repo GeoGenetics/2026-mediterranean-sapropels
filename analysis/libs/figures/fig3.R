@@ -42,26 +42,38 @@ sapropel_key <- function(samples) {
              event = sub("Sapropel", "S", specific_feature))
 }
 
-# Damaged abundance of each species of the given genera in each sapropel
-# (median over its samples) and its log2 ratio to the species median over the
-# sapropels, on references whose module completeness reaches the minimum.
-damaged_species_lfc <- function(damage, completeness, key, genera, min_completeness) {
+# Damaged abundance of each taxon of the given genera in each sapropel (median
+# over its samples) and its log2 ratio to the taxon median over the sapropels,
+# on references whose module completeness reaches the minimum. Taxa are
+# species or genera.
+damaged_lfc <- function(damage, completeness, key, genera, min_completeness, rank = c("species", "genus")) {
+  taxon <- switch(match.arg(rank), species = c("genus", "species"), genus = "genus")
   damage |>
     filter(domain %in% c("d__Archaea", "d__Bacteria"), genus %in% genera, is_dmg == "Damaged") |>
     inner_join(select(key, label, sample, age, event), by = "label", relationship = "many-to-one") |>
     inner_join(completeness, by = "reference", relationship = "many-to-one") |>
     filter(pathwise_module_completeness >= min_completeness) |>
-    summarise(abundance = sum(abundance), .by = c(sample, age, event, genus, species)) |>
-    summarise(n_samples = n(), abundance = median(abundance), .by = c(age, event, genus, species)) |>
-    mutate(log2_fold_change = log2(abundance / median(abundance)), .by = species) |>
-    arrange(genus, species, desc(age))
+    summarise(abundance = sum(abundance), .by = all_of(c("sample", "age", "event", taxon))) |>
+    summarise(n_samples = n(), abundance = median(abundance), .by = all_of(c("age", "event", taxon))) |>
+    mutate(log2_fold_change = log2(abundance / median(abundance)), .by = all_of(taxon)) |>
+    arrange(across(all_of(taxon)), desc(age))
 }
 
-# The three species of each genus with the largest absolute change.
-largest_changes <- function(lfc) {
+# damaged_lfc() for one KEGG module, optionally on references whose module
+# hits include one of the given KOs.
+module_lfc <- function(damage, paths, key, module, genera, min_completeness, genes = NULL, rank = "species") {
+  completeness <- module_completeness(paths, module)
+  if (!is.null(genes)) {
+    completeness <- filter(completeness, grepl(paste(genes, collapse = "|"), enzyme_hits_in_module))
+  }
+  damaged_lfc(damage, completeness, key, genera, min_completeness, rank)
+}
+
+# The n species of each genus with the largest absolute change.
+largest_changes <- function(lfc, n = 3) {
   lfc |>
     summarise(change = max(abs(log2_fold_change)), .by = c(genus, species)) |>
-    slice_max(change, n = 3, by = genus) |>
+    slice_max(change, n = n, by = genus) |>
     pull(species)
 }
 
