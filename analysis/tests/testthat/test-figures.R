@@ -1,4 +1,4 @@
-source(test_path("..", "..", "libs", "figures", "ed-fig3.R"))
+for (file in c("ed-fig3.R", "fig1.R")) source(test_path("..", "..", "libs", "figures", file))
 
 test_that("Extended Data Fig. 3 plots every query run against every category", {
   tables <- built_tables()
@@ -8,4 +8,22 @@ test_that("Extended Data Fig. 3 plots every query run against every category", {
   expect_equal(as.vector(table(runs$study_group)), c(14, 7, 8, 18, 2))
   expect_equal(sum(data$categories$reference_runs, na.rm = TRUE), 502)
   expect_true(is.na(data$categories$reference_runs[data$categories$biome == "Unknown"]))
+})
+
+test_that("waffle squares always add up to 100", {
+  withr::with_seed(1, {
+    for (i in 1:50) expect_equal(sum(round_to_hundred(100 * prop.table(runif(16)))), 100)
+  })
+})
+
+test_that("Fig. 1 orders samples by the community clustering", {
+  inputs <- test_inputs()
+  samples <- stage_samples(inputs)
+  key <- fig1_samples(samples)
+  tree <- community_clustering(stage_community(inputs, samples)$damage_assignments$data, key)
+  expect_equal(labels(tree), c(
+    "GeoB15103-3_2-4cm", "GeoB15103-2_220-240cm", "GeoB15103-1_291-303cm", "GeoB15103-2_465-480cm",
+    "GeoB15103-1_19-34cm", "GeoB15103-2_21-34cm", "GeoB15103-1_453-466cm", "GeoB15103-2_435-455cm",
+    "GeoB15103-2_287-298cm", "GeoB15103-1_308-320cm", "GeoB15103-2_550-567cm"
+  ))
 })

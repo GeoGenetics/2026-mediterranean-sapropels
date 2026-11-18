@@ -8,8 +8,8 @@ README).
 | Script | Part of the paper | Outputs |
 |---|---|---|
 | `01--samples.R` | Samples, sequencing and controls | Supplementary Tables 1, 1b, 1c, 2 and 3; Extended Data Figs 1 and 2 |
-| `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c |
-| `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Extended Data Fig. 3 |
+| `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c; Fig. 1a,b |
+| `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Fig. 1d; Extended Data Fig. 3 |
 | `04--viruses.R` | 04 Viruses | Supplementary Tables 8a–8i |
 | `05--carbon-metabolism.R` | 05 Carbon metabolism | Supplementary Tables 9, 10a and 10b |
 | `06a`–`06d` | Taxonomic turnover and functional recurrence | Fig. 2; Supplementary Tables 12c and 12d |
@@ -37,9 +37,12 @@ A script rebuilds in memory the earlier parts it depends on (samples for all;
 damage assignments for viruses and carbon metabolism) and writes only its own
 tables. Script 01 also draws Extended Data Fig. 1 from Supplementary Table 1b
 (`figures/ed_fig1_core_reflectance.pdf` and `.png`) and Extended Data Fig. 2 from Supplementary Table 1c
-to `figures/ed_fig2_organic_matter.pdf` and `.png`. Script 03 draws Extended Data Fig. 3
-from the Mediterranean SourceTracker panel and Supplementary Table 5b
-(`figures/ed_fig3_sourcetracker_projection.pdf` and `.png`).
+to `figures/ed_fig2_organic_matter.pdf` and `.png`. Script 02 draws Fig. 1a,b
+(`figures/fig1a_damage_by_domain` and `figures/fig1b_ani_damage`), and script 03 draws
+Fig. 1d (`figures/fig1d_sourcetracker`) and Extended Data Fig. 3
+(`figures/ed_fig3_sourcetracker_projection`), each as PDF and PNG. The samples in Fig. 1
+are ordered by Ward clustering of their community composition. The panels were
+arranged into the published figures by hand.
 
 ## Scripts 06a–06d: Fig. 2
 
