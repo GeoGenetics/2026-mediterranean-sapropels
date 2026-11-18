@@ -9,7 +9,7 @@ README).
 |---|---|---|
 | `01--samples.R` | Samples, sequencing and controls | Supplementary Tables 1, 1b, 1c, 2 and 3; Extended Data Figs 1 and 2 |
 | `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c |
-| `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b |
+| `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Extended Data Fig. 3 |
 | `04--viruses.R` | 04 Viruses | Supplementary Tables 8a–8i |
 | `05--carbon-metabolism.R` | 05 Carbon metabolism | Supplementary Tables 9, 10a and 10b |
 | `06a`–`06d` | Taxonomic turnover and functional recurrence | Fig. 2; Supplementary Tables 12c and 12d |
@@ -37,7 +37,9 @@ A script rebuilds in memory the earlier parts it depends on (samples for all;
 damage assignments for viruses and carbon metabolism) and writes only its own
 tables. Script 01 also draws Extended Data Fig. 1 from Supplementary Table 1b
 (`figures/ed_fig1_core_reflectance.pdf` and `.png`) and Extended Data Fig. 2 from Supplementary Table 1c
-to `figures/ed_fig2_organic_matter.pdf` and `.png`.
+to `figures/ed_fig2_organic_matter.pdf` and `.png`. Script 03 draws Extended Data Fig. 3
+from the Mediterranean SourceTracker panel and Supplementary Table 5b
+(`figures/ed_fig3_sourcetracker_projection.pdf` and `.png`).
 
 ## Scripts 06a–06d: Fig. 2
 
@@ -111,7 +113,7 @@ pipeline output (`passthrough`) or taken as supplied (`curated`).
 |---|---|
 | 01 Samples and controls | sample key, removed libraries, sequencing summary, control taxa, control contaminants, geochemistry, core colour scans, high-resolution organic matter |
 | 02 Damage and community | damage assignments, reference-level community, eukaryote damage (all libraries, paper samples, summary) |
-| 03 Source tracking | mixing proportions for the global and Mediterranean source panels, Supplementary Table 5, ranges by event, public source and comparison metagenomes (Supplementary Table 5b) |
+| 03 Source tracking | mixing proportions for the global and Mediterranean source panels, Supplementary Table 5, ranges by event, public source and comparison metagenomes (Supplementary Table 5b), Extended Data Fig. 3 |
 | 04 Viruses | viral references, iPHoP hosts (Supplementary Tables 8a, 8e, 8f, 8i), DART authentication (Supplementary Table 8c), authenticated proteins (Supplementary Table 8d), host-family counts (Supplementary Table 8g), authentication crosswalk (Supplementary Table 8h) |
 | 05 Carbon metabolism | SAP predictions of reference genomes (Supplementary Table 9), damaged-read CAZy support (Supplementary Table 10a), abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b) |
 

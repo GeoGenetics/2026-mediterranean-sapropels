@@ -63,7 +63,7 @@ outputs and tests.
 |---|---|---|
 | `01--samples.R` | Samples, sequencing and controls | Supplementary Tables 1, 1b, 1c, 2 and 3; Extended Data Figs 1 and 2 |
 | `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c |
-| `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b |
+| `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Extended Data Fig. 3 |
 | `04--viruses.R` | Viruses | Supplementary Tables 8a–8i |
 | `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 9, 10a and 10b |
 | `06a--damaged-abundance.R` | Taxonomic turnover and functional recurrence | damaged prokaryote abundance per library (outputs distributed, see below) |
