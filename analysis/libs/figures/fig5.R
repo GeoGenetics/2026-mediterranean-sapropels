@@ -7,12 +7,10 @@ phylum_colours <- c(
   p__Preplasmiviricota = "#8E44AD", p__Bamfordvirae = "#C0392B", p__Viruses = "#2980B9"
 )
 ecosystem_colours <- c(
-  Other = "#505050", `Host-associated` = "#E6E6FA", `Deep Sea` = "#7CA8A2",
+  Other = "#505050", `Host-associated` = "#E6E6FA", `Deep sea` = "#7CA8A2",
   Coastal = "#F08080", Marine = "#93C572"
 )
-lifestyle_colours <- c(
-  `Temperate-marker support` = "#3A7B72", `No detected temperate marker` = "#89364B"
-)
+lifestyle_colours <- c(Temperate = "#3A7B72", Lytic = "#89364B")
 host_colours <- c(Known = "#F39C12", Eukaryota = "#16A085", Unknown = "#2C3E50")
 functional_colours <- c(
   Unknown = "#54555499", `AMG and other` = "#BC3C2999",
@@ -39,7 +37,7 @@ fig5_host_families <- c(
 )
 
 # Pfam domains that mark temperate phages (doi:10.1186/s40168-021-01010-3).
-# A reference without them is not shown to be lytic.
+# References without them are labelled lytic, as in the published figure.
 temperate_pfams <- c(
   "PF07508", "PF00589", "PF01609", "PF03184", "PF02914", "PF01797", "PF04986", "PF00665",
   "PF07825", "PF00239", "PF13009", "PF16795", "PF01526", "PF03400", "PF01610", "PF03050",
@@ -64,7 +62,7 @@ ecosystem_group <- function(reference, ecosystem) {
     is.na(ecosystem) ~ "Other",
     has("Coastal|Intertidal") ~ "Coastal",
     has("Epipelagic|Pelagic") ~ "Marine",
-    has("Ocean trench|Cold seeps|Strait|Volcanic") ~ "Deep Sea",
+    has("Ocean trench|Cold seeps|Strait|Volcanic") ~ "Deep sea",
     has("Oceanic") ~ "Marine",
     has("Sediment") ~ "Marine Sediment",
     has("Marine;Unclassified") ~ "Marine",
@@ -84,7 +82,7 @@ fig5_references <- function(viruses, hosts, imgvr, temperate, key) {
       sample, reference, abundance, is_dmg, phylum,
       ecosystem = ecosystem_group(reference, ecosystem),
       lifestyle = if_else(
-        reference %in% temperate$reference, "Temperate-marker support", "No detected temperate marker"
+        reference %in% temperate$reference, "Temperate", "Lytic"
       ),
       host = case_match(
         host_category,
@@ -125,7 +123,8 @@ butterfly_limit <- function(shares) {
   1.05 * max(summarise(shares, references = sum(references), .by = c(sample, is_dmg))$references)
 }
 
-butterfly_panel <- function(shares, colours, title, order, limit, font, labels = NULL) {
+butterfly_panel <- function(shares, colours, title, order, limit, font, labels = NULL,
+                            legend = names(colours)) {
   data <- fig5_signed(shares, colours, rev(order))
   ggplot(data, aes(references, sample, fill = group)) +
     geom_col(width = 1, colour = "black", linewidth = 0.3, orientation = "y") +
@@ -134,7 +133,7 @@ butterfly_panel <- function(shares, colours, title, order, limit, font, labels =
       labels = function(x) scales::comma(abs(x)), limits = c(-limit, limit),
       sec.axis = dup_axis(breaks = c(-limit, limit) / 2, labels = c("Non damaged", "Damaged"), name = NULL)
     ) +
-    scale_fill_manual(values = colours, breaks = rev(names(colours)), name = title,
+    scale_fill_manual(values = colours, breaks = legend, name = title,
                       labels = function(x) sub("^p__", "", x)) +
     scale_y_discrete(labels = labels, expand = expansion(add = 0.5)) +
     labs(x = "References", y = NULL, title = title) +
@@ -167,11 +166,13 @@ draw_fig5a <- function(references, key, tree, out) {
   )
   colours <- list(Phylum = phylum_colours, Ecosystem = ecosystem_colours, Lifestyle = lifestyle_colours)
   colours$Phylum <- colours$Phylum[names(colours$Phylum) %in% shares$Phylum$group]
+  # The published legend names the two phyla visible at this scale.
+  legend_phyla <- c("p__Uroviricota", "p__Nucleocytoviricota")
   limit <- butterfly_limit(shares$Phylum)
   axis_labels <- setNames(key$axis_label, key$sample)
   panels <- purrr::imap(shares, function(data, title) {
     butterfly_panel(data, colours[[title]], title, order, limit, font,
-                    if (title == "Phylum") axis_labels)
+                    if (title == "Phylum") axis_labels, if (title == "Phylum") legend_phyla else names(colours[[title]]))
   })
   figure <- dendrogram_left(tree) + panels$Phylum + panels$Ecosystem + panels$Lifestyle +
     plot_layout(widths = c(0.35, 1, 1, 1))
