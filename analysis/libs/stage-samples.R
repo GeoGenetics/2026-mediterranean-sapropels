@@ -25,6 +25,10 @@ stage_samples <- function(inputs) {
 
   removed <- select_replicate_removals(sample_key, stats$initial, stats$derep)
   seq_ids <- c("seqkit_initial", "seqkit_extension", "seqkit_derep")
+  geochemistry <- build_geochemistry(
+    input_path("sample_metadata", inputs), sample_key,
+    read_input("geochemistry_compilation", inputs)
+  )
   tables <- list(
     sample_key = supp_table(
       "sample_key", sample_key,
@@ -64,10 +68,7 @@ stage_samples <- function(inputs) {
     ),
     geochemistry = supp_table(
       "geochemistry",
-      build_geochemistry(
-        input_path("sample_metadata", inputs), sample_key,
-        read_input("geochemistry_compilation", inputs)
-      ),
+      geochemistry,
       "Geochemical characteristics of the investigated samples",
       "derived", c("sample_metadata", "geochemistry_compilation"),
       "TOC, δ13Corg, C/N and element ratios from the sample metadata; SST from the author compilation."
@@ -77,7 +78,14 @@ stage_samples <- function(inputs) {
       build_hires_organic_matter(input_path("hires_organic_matter", inputs)),
       "High-resolution bulk organic matter across S1, S3 and S5 in core GeoB15103-1",
       "curated", "hires_organic_matter",
-      "C/N not yet measured."
+      "No C/N at 17.85 cm."
+    ),
+    core_reflectance = supp_table(
+      "core_reflectance",
+      build_core_reflectance(input_path("core_reflectance", inputs), geochemistry),
+      "Sediment luminosity and chlorin index of cores GeoB15103-1 and GeoB15103-2",
+      "curated", c("core_reflectance", "sample_metadata"),
+      "Sampled interval from the Supplementary Table 1 samples."
     )
   )
   list(

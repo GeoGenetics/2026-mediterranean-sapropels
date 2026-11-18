@@ -9,10 +9,7 @@ draw_ed_fig2 <- function(table, out) {
                      d13c = `δ13Corg (‰)`, cn = `C/N`) |>
     as.data.frame()
   has_cn <- any(!is.na(d$cn))
-  # Helvetica, else the first installed metric-compatible substitute.
-  fam <- intersect(c("Helvetica", "Arial", "Nimbus Sans", "Liberation Sans"),
-                   systemfonts::system_fonts()$family)[1]
-  stopifnot(!is.na(fam))
+  fam <- paper_font()
 
   vars <- data.frame(key = c("toc", "d13c", "cn"),
     lab  = c("TOC~('%')", "delta^{13}*C[org]~('‰')", "C/N"),
@@ -43,7 +40,9 @@ draw_ed_fig2 <- function(table, out) {
       scale_fill_manual(values = fill_cols, guide = "none") +
       scale_y_reverse(limits = rev(b$depth), expand = c(0, 0), breaks = scales::breaks_pretty(5),
                       name = if (first) "Depth (cm below seafloor)" else NULL) +
-      scale_x_continuous(expand = c(0, 0), breaks = scales::breaks_pretty(3), name = NULL) +
+      scale_x_continuous(expand = c(0, 0), name = NULL,
+                       breaks = function(l) if (max(l) < 0) c(-20, -16) else scales::breaks_pretty(3)(l),
+                       labels = scales::label_number(style_negative = "minus", drop0trailing = TRUE)) +
       facet_wrap(~ var, nrow = 1, scales = "free_x", labeller = label_parsed, strip.position = "bottom") +
       labs(title = ev) + coord_cartesian(clip = "off") +
       theme_classic(base_size = 8, base_family = fam) +
@@ -51,13 +50,13 @@ draw_ed_fig2 <- function(table, out) {
             axis.ticks = element_line(colour = "black", linewidth = 0.4), axis.ticks.length = unit(2.5, "pt"),
             axis.text = element_text(colour = "black", size = 7), axis.title.y = element_text(colour = "black", size = 8.5),
             strip.background = element_blank(), strip.placement = "outside",
-            strip.text = element_text(colour = "black", size = 8.5, margin = margin(3, 0, 0, 0)),
-            panel.spacing.x = unit(10, "pt"),
+            strip.text = element_text(colour = "black", size = if (has_cn) 8 else 8.5, margin = margin(3, 0, 0, 0)),
+            strip.clip = "off", panel.spacing.x = unit(if (has_cn) 14 else 10, "pt"),
             plot.title = element_text(colour = "black", face = "bold", size = 10, hjust = 0.5, margin = margin(0, 0, 5, 0)),
             plot.margin = margin(3, 10, 3, 4))
     if (first) p <- p + geom_text(data = data.frame(var = factor(vars$lab[2], levels = vars$lab),
                                     value = shared$d13c[2], depth = mean(b$bulk)),
-                                  label = "Bulk sample", hjust = 1.05, size = 7 / .pt, colour = grey_txt, family = fam)
+                                  label = if (has_cn) "Bulk\nsample" else "Bulk sample", hjust = 1.05, lineheight = 0.9, size = 7 / .pt, colour = grey_txt, family = fam)
     p
   }
 

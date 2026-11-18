@@ -35,6 +35,7 @@
 
 suppressMessages({library(tidyverse); library(patchwork)})
 source("libs/figures/rarefy.R")
+source("libs/figures/font.R")
 
 inputs <- c(
     design = "./config/sample_design.tsv",
@@ -179,9 +180,7 @@ dart <- bind_rows(
     f18 |> filter(unit == "species") |> transmute(x = factor("Modules", levels_a), bc = bc_function))
 
 pt <- 1 / .pt
-# Helvetica, else the first installed metric-compatible substitute.
-fam <- intersect(c("Helvetica", "Arial", "Nimbus Sans", "Liberation Sans"), systemfonts::system_fonts()$family)[1]
-stopifnot(!is.na(fam))
+fam <- paper_font()
 src_cols <- c(`Genome-inferred` = ink, `Read-level` = accent)
 theme_nat <- theme_classic(base_size = 6.5, base_family = fam) +
     theme(axis.line = element_line(linewidth = 0.5 * pt, colour = ink), axis.ticks = element_line(linewidth = 0.5 * pt, colour = ink),

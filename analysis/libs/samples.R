@@ -153,9 +153,27 @@ build_geochemistry <- function(path, sample_key, compilation) {
     arrange(match(Sample, compilation$Sample))
 }
 
-# Supplementary Table 1c: high-resolution TOC and δ13Corg of core GeoB15103-1.
-# C/N is not measured in these samples yet.
+# Supplementary Table 1c: high-resolution TOC, δ13Corg and C/N of core GeoB15103-1.
 build_hires_organic_matter <- function(path) {
+  readr::read_tsv(path, col_types = "cdddd") |>
+    transmute(Core = "GeoB15103-1", Event, `Depth (cm)`, `TOC (%)`, `δ13Corg (‰)`, `C/N`)
+}
+
+# Supplementary Table 1b: 1-cm colour scans of cores GeoB15103-1 and -2. Sampled
+# interval is the event of the Supplementary Table 1 sample whose depth range
+# (inclusive) holds the scan depth; NS for non-sapropel samples.
+build_core_reflectance <- function(path, geochemistry) {
+  intervals <- geochemistry |>
+    transmute(
+      Core = sub(" .*", "", Sample),
+      top = as.numeric(sub(".* ([0-9.]+)-.*", "\\1", Sample)),
+      bottom = as.numeric(sub(".*-([0-9.]+)cm$", "\\1", Sample)),
+      `Sampled interval` = coalesce(Event, "NS")
+    )
   readr::read_tsv(path, col_types = "cddd") |>
-    transmute(Core = "GeoB15103-1", Event, `Depth (cm)`, `TOC (%)`, `δ13Corg (‰)`, `C/N` = NA_real_)
+    left_join(
+      intervals,
+      by = join_by(Core, between(`Depth (cm)`, top, bottom)), relationship = "many-to-one"
+    ) |>
+    select(-top, -bottom)
 }

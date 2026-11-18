@@ -101,9 +101,15 @@ sheet_specs <- function(sample_key) {
         )
     ),
     sheet(
+      "1b - Core reflectance", "core_reflectance",
+      "Supplementary Table 1b. Sediment luminosity and chlorin index (Extended Data Fig. 1)",
+      "Sediment luminosity and chlorin index from reflectance colour scans of cores GeoB15103-1 and GeoB15103-2 measured onboard at 1-cm depth intervals, as shown in Extended Data Fig. 1. The chlorin index is the weighted mean reflectance at 580 and 730 nm divided by the minimum reflectance between 660 and 670 nm. Sampled interval names the event of the depths sampled for bulk geochemical, lipid biomarker and eDNA analyses (S1, S3, S5 and S6, sapropels; NS, non-sapropel interval) and is empty for depths that were not sampled.",
+      NULL
+    ),
+    sheet(
       "1c - High-res organic matter", "hires_organic_matter",
       "Supplementary Table 1c. High-resolution bulk organic matter across S1, S3 and S5 in core GeoB15103-1 (Extended Data Fig. 2)",
-      "TOC content, δ13Corg and C/N ratios of high-resolution (1.5 cm) samples across S1, S3 and S5 in core GeoB15103-1, as shown in Extended Data Fig. 2. TOC (total organic carbon) is a percentage of dry sediment; δ13Corg is relative to V-PDB; C/N is the molar carbon-to-nitrogen ratio.",
+      "TOC content, δ13Corg and C/N ratios of high-resolution (1.5 cm) samples across S1, S3 and S5 in core GeoB15103-1, as shown in Extended Data Fig. 2. TOC (total organic carbon) is a percentage of dry sediment; δ13Corg is relative to V-PDB; C/N is the carbon-to-nitrogen ratio.",
       NULL
     ),
     sheet(

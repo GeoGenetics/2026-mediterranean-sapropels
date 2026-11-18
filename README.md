@@ -12,7 +12,7 @@ DNA from eastern Mediterranean sapropels, authenticated by DNA damage.
 │   │   └── extra/          # DART read-to-KO extraction behind the read-level profiles of Fig. 2
 │   ├── libs/               # R functions, one file per topic; libs/figures/ for the figures
 │   ├── config/             # library design and function guilds used by Fig. 2
-│   ├── curated/            # tables compiled by the authors (geochemistry, high-resolution organic matter, Pfam categories)
+│   ├── curated/            # tables compiled by the authors (geochemistry, core colour scans, high-resolution organic matter, Pfam categories)
 │   ├── checks/             # checks that are not part of the build (seeded damage refit)
 │   ├── tests/              # unit and parity tests
 │   ├── inputs.tsv          # every input of the supplementary tables with its SHA-256
@@ -61,7 +61,7 @@ outputs and tests.
 
 | Script | Part of the paper | Outputs |
 |---|---|---|
-| `01--samples.R` | Samples, sequencing and controls | Supplementary Tables 1, 1c, 2 and 3; Extended Data Fig. 2 |
+| `01--samples.R` | Samples, sequencing and controls | Supplementary Tables 1, 1b, 1c, 2 and 3; Extended Data Figs 1 and 2 |
 | `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c |
 | `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b |
 | `04--viruses.R` | Viruses | Supplementary Tables 8a–8i |
