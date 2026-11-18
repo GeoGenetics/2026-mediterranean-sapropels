@@ -2,14 +2,14 @@
 # Table 9), damaged-read CAZy support (Supplementary Table 10a),
 # abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b),
 # the photosynthesis panels of Fig. 3, the nitrogen-fixation panels of Fig. 4 and
-# the trajectory panels of Extended Data Figs 4 and 5.
+# the trajectory panels of Extended Data Figs 4 and 5 and Extended Data Fig. 6.
 #
 # Outputs: output/05-carbon-metabolism/, figures/
 #
 # Run from analysis/: Rscript scripts/05--carbon-metabolism.R [--data-dir PATH] [--out PATH]
 suppressPackageStartupMessages({library(dplyr); library(ggplot2); library(patchwork)})
 for (file in list.files("libs", "\\.R$", full.names = TRUE)) source(file)
-for (file in c("font.R", "fig1.R", "fig3.R", "fig4.R", "ed-fig4.R", "ed-fig5.R")) source(file.path("libs/figures", file))
+for (file in c("font.R", "fig1.R", "fig3.R", "fig4.R", "ed-fig4.R", "ed-fig5.R", "ed-fig6.R")) source(file.path("libs/figures", file))
 run <- script_run()
 
 samples <- stage_samples(run$inputs)
@@ -61,3 +61,11 @@ draw_ed_fig5_trajectories(ed5$b, "species", ed_fig5_colours$b, "top",
                           "figures/ed_fig5b_assimilatory_nitrate_reduction", height = 62)
 draw_ed_fig5_trajectories(ed5$c, "genus", ed_fig5_colours$c, c(0.05, 0.25), "figures/ed_fig5c_dissimilatory_nitrate_reduction")
 draw_ed_fig5_trajectories(ed5$d, "species", ed_fig5_colours$d, c(0.05, 0.1), "figures/ed_fig5d_denitrification")
+
+fig1_key <- fig1_samples(samples)
+draw_ed_fig6(
+  sap_bins(community$community_detailed$data, read_input("sap_predictions", run$inputs)),
+  read_input("respiratory_signatures", run$inputs),
+  ed_fig6_geochemistry(read_input("geochemistry_compilation", run$inputs)),
+  fig1_key, community_clustering(damage, fig1_key), "figures/ed_fig6_community_synthesis"
+)
