@@ -42,12 +42,12 @@ sapropel_key <- function(samples) {
              event = sub("Sapropel", "S", specific_feature))
 }
 
-# Damaged abundance of each species in each sapropel (median over its
-# samples) and its log2 ratio to the species median over the sapropels.
-photosynthesis_lfc <- function(damage, completeness, key, min_completeness = 0.9) {
+# Damaged abundance of each species of the given genera in each sapropel
+# (median over its samples) and its log2 ratio to the species median over the
+# sapropels, on references whose module completeness reaches the minimum.
+damaged_species_lfc <- function(damage, completeness, key, genera, min_completeness) {
   damage |>
-    filter(domain %in% c("d__Archaea", "d__Bacteria"), genus %in% names(photosynthesis_colours),
-           is_dmg == "Damaged") |>
+    filter(domain %in% c("d__Archaea", "d__Bacteria"), genus %in% genera, is_dmg == "Damaged") |>
     inner_join(select(key, label, sample, age, event), by = "label", relationship = "many-to-one") |>
     inner_join(completeness, by = "reference", relationship = "many-to-one") |>
     filter(pathwise_module_completeness >= min_completeness) |>
