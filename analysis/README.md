@@ -10,7 +10,7 @@ README).
 | `01--samples.R` | Samples, sequencing and controls | Supplementary Tables 1, 1b, 1c, 2 and 3; Extended Data Figs 1 and 2 |
 | `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c; Fig. 1a,b |
 | `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Fig. 1d; Extended Data Fig. 3 |
-| `04--viruses.R` | 04 Viruses | Supplementary Tables 8a–8i |
+| `04--viruses.R` | Viruses | Supplementary Tables 8a–8i; Fig. 5a, b and d |
 | `05--carbon-metabolism.R` | 05 Carbon metabolism | Supplementary Tables 9, 10a and 10b |
 | `06a`–`06d` | Taxonomic turnover and functional recurrence | Fig. 2; Supplementary Tables 12c and 12d |
 | `07--supplementary-tables.R` | Supplementary workbooks | one TSV per workbook tab |
@@ -40,9 +40,13 @@ tables. Script 01 also draws Extended Data Fig. 1 from Supplementary Table 1b
 to `figures/ed_fig2_organic_matter.pdf` and `.png`. Script 02 draws Fig. 1a,b
 (`figures/fig1a_damage_by_domain` and `figures/fig1b_ani_damage`), and script 03 draws
 Fig. 1d (`figures/fig1d_sourcetracker`) and Extended Data Fig. 3
-(`figures/ed_fig3_sourcetracker_projection`), each as PDF and PNG. The samples in Fig. 1
-are ordered by Ward clustering of their community composition. The panels were
-arranged into the published figures by hand.
+(`figures/ed_fig3_sourcetracker_projection`). Script 04 draws Fig. 5a, b and d
+(`figures/fig5a_viral_references`, `figures/fig5b_viral_hosts` and
+`figures/fig5d_viral_gene_functions`). Each figure is written as PDF and PNG.
+The samples in Figs 1 and 5 are ordered by Ward clustering of their community
+composition. Fig. 5d counts the DART-authenticated genes of all eleven samples;
+Supplementary Tables 8d and 8g keep those of the sapropel samples. The panels
+were arranged into the published figures by hand.
 
 ## Scripts 06a–06d: Fig. 2
 
@@ -117,7 +121,7 @@ pipeline output (`passthrough`) or taken as supplied (`curated`).
 | 01 Samples and controls | sample key, removed libraries, sequencing summary, control taxa, control contaminants, geochemistry, core colour scans, high-resolution organic matter |
 | 02 Damage and community | damage assignments, reference-level community, eukaryote damage (all libraries, paper samples, summary) |
 | 03 Source tracking | mixing proportions for the global and Mediterranean source panels, Supplementary Table 5, ranges by event, public source and comparison metagenomes (Supplementary Table 5b), Extended Data Fig. 3 |
-| 04 Viruses | viral references, iPHoP hosts (Supplementary Tables 8a, 8e, 8f, 8i), DART authentication (Supplementary Table 8c), authenticated proteins (Supplementary Table 8d), host-family counts (Supplementary Table 8g), authentication crosswalk (Supplementary Table 8h) |
+| 04 Viruses | viral references, iPHoP hosts (Supplementary Tables 8a, 8e, 8f, 8i), DART authentication (Supplementary Table 8c), authenticated proteins (Supplementary Table 8d), host-family counts (Supplementary Table 8g), authentication crosswalk (Supplementary Table 8h), Fig. 5a, b and d |
 | 05 Carbon metabolism | SAP predictions of reference genomes (Supplementary Table 9), damaged-read CAZy support (Supplementary Table 10a), abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b) |
 
 ## Tests

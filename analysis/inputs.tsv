@@ -45,6 +45,8 @@ phrog_hits	data/virome/phrog_res_parsed.tsv	e2a2bc900ce5448a74df02765f9c83968807
 pfam_hits	data/virome/pfamA_res_parsed.tsv	553cf43e8a872e33ceb015dad9cf97d707586eacf5da61a6012012d603c27f9c	59440715	pipeline_output	HHblits hits of viral proteins against Pfam-A
 phrog_index	data/taxonomy/viruses/phrog-index.csv	4ebc0b605a3b090cc9844e322b5a192c0f4811e28296ea35dff007400e1a170e	4578526	primary	PHROG annotation and category index
 pfam_categories	curated/pfam-categories.xlsx	9b1264fd3114fa0b50320513a1c7ff1d03ad0fa740e7e97dcaaccca3d7bc80b5	60758	curated	Functional categories assigned by the authors to viral Pfam domains
+viral_reference_pfam_hits	data/virome/viral-reference-pfam-hits.tsv.gz	f2ccc86851c92af83ef6d2c2b03501dcbf37726284ec78ecfdc84d0b4d7e2bf3	60524096	pipeline_output	HHblits hits of IMG/VR reference proteins against Pfam-A, for temperate-phage markers
+pfam_go_categories	curated/pfam-go-categories.tsv	4a5cb1aa6ca0e8764e6e30415c6a53b57ae506d24e47025f030db240b8e7e556	3628	curated	Biological-process categories assigned by the authors to the Pfam domains of viral AMG proteins (Fig. 5d)
 sourcetracker_global_map	results/st_biome_subclass.map	ab3f1c50a644c1eb4d8fd4bf02345f25efb47b04c8ee62ed2b0b04445671d278	40428	pipeline_output	SourceTracker2 source and sink map, global source panel
 sourcetracker_mediterranean_map	results/st_biome_subclass_med.map	809ff19e937af66be65968c1d280806afb517e1fb7082fa46974aa5260e7bc5e	34151	pipeline_output	SourceTracker2 source and sink map, Mediterranean source panel
 sourcetracker_public_metadata	data/sourcetracker/biomes-download.txt	8314038bcf9bed6dd89b680d03d69f24a368262e13ceec5a01b09284d969ca9c	409464	primary	MGnify and ENA metadata of the public metagenomes in the SourceTracker maps

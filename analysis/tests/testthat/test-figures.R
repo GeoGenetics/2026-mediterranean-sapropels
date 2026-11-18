@@ -1,4 +1,4 @@
-for (file in c("ed-fig3.R", "fig1.R")) source(test_path("..", "..", "libs", "figures", file))
+for (file in c("ed-fig3.R", "fig1.R", "fig5.R")) source(test_path("..", "..", "libs", "figures", file))
 
 test_that("Extended Data Fig. 3 plots every query run against every category", {
   tables <- built_tables()
@@ -26,4 +26,24 @@ test_that("Fig. 1 orders samples by the community clustering", {
     "GeoB15103-1_19-34cm", "GeoB15103-2_21-34cm", "GeoB15103-1_453-466cm", "GeoB15103-2_435-455cm",
     "GeoB15103-2_287-298cm", "GeoB15103-1_308-320cm", "GeoB15103-2_550-567cm"
   ))
+})
+
+test_that("Fig. 5 groups IMG/VR ecosystems as the panel legend", {
+  expect_equal(
+    ecosystem_group(
+      c("IMGVR_UViG_1", "IMGVR_UViG_2", "IMGVR_UViG_3", "TARA_MED_NCLDV_00107"),
+      c("Environmental;Aquatic;Marine;Epipelagic", "Environmental;Aquatic;Marine;Coastal", NA, NA)
+    ),
+    c("Marine", "Coastal", "Other", "Marine")
+  )
+})
+
+test_that("Fig. 5 reference shares add up to the references of each sample", {
+  references <- tibble::tibble(
+    sample = c("a", "a", "a", "b"), is_dmg = c("Damaged", "Damaged", "Non-damaged", "Damaged"),
+    group = c("x", "y", "x", "x"), abundance = c(98.5, 1, 0.5, 2)
+  )
+  shares <- reference_shares(references, group, min_share = 0.01)
+  expect_equal(summarise(shares, n = sum(references), .by = sample)$n, c(3, 1))
+  expect_setequal(shares$group[shares$sample == "a"], c("x", "y", "Other"))
 })

@@ -25,14 +25,35 @@ read_imgvr <- function(inputs) {
     imgvr_metadata()
 }
 
+read_dart_proteins <- function(inputs, dart, hosts, events = sapropel_events) {
+  genes <- authenticated_genes(read_inputs_like("dart_genes_", inputs), dart, hosts, events)
+  protein_map <- read_input(
+    "viral_protein_map", inputs, col_names = c("protein_id", "seq_n"), col_types = "cc"
+  ) |>
+    mutate(reference = sub("\\|.*", "", protein_id))
+  # The index is fully quoted; a quoted "NA" is PHROG's label for proteins of
+  # unknown function, not a missing value.
+  phrog_index <- read_input("phrog_index", inputs, na = character()) |>
+    janitor::clean_names() |>
+    select(phrog_acc = number_phrog, annotation, category, host_domain)
+  pfam_categories <- read_input("pfam_categories", inputs) |>
+    select(-n, category_new = Category_refined) |>
+    distinct()
+  dart_proteins(
+    protein_map, genes,
+    read_filled(input_path("phrog_hits", inputs), phrog_columns),
+    read_filled(input_path("pfam_hits", inputs), pfam_columns),
+    phrog_index, pfam_categories
+  )
+}
+
 stage_viruses <- function(inputs, samples, damage) {
   paper_key <- filter(samples$sample_key, !label %in% samples$removed)
 
   viruses <- viral_references(
     damage, read_reference_taxonomy(input_path("reference_taxonomy", inputs))
   )
-  iphop <- read_iphop(read_input("iphop_hosts", inputs))
-  top_scores <- top_score_hosts(iphop)
+  top_scores <- top_score_hosts(read_iphop(read_input("iphop_hosts", inputs)))
   hosts <- select_hosts(top_scores)
   hosted <- viruses |>
     left_join(
@@ -50,25 +71,7 @@ stage_viruses <- function(inputs, samples, damage) {
   authenticated <- authenticate_references(
     read_input("dart_reference_auth", inputs), emi, read_imgvr(inputs), dart
   )
-  genes <- authenticated_genes(read_inputs_like("dart_genes_", inputs), dart, hosts)
-  protein_map <- read_input(
-    "viral_protein_map", inputs, col_names = c("protein_id", "seq_n"), col_types = "cc"
-  ) |>
-    mutate(reference = sub("\\|.*", "", protein_id))
-  # The index is fully quoted; a quoted "NA" is PHROG's label for proteins of
-  # unknown function, not a missing value.
-  phrog_index <- read_input("phrog_index", inputs, na = character()) |>
-    janitor::clean_names() |>
-    select(phrog_acc = number_phrog, annotation, category, host_domain)
-  pfam_categories <- read_input("pfam_categories", inputs) |>
-    select(-n, category_new = Category_refined) |>
-    distinct()
-  proteins <- dart_proteins(
-    protein_map, genes,
-    read_filled(input_path("phrog_hits", inputs), phrog_columns),
-    read_filled(input_path("pfam_hits", inputs), pfam_columns),
-    phrog_index, pfam_categories
-  )
+  proteins <- read_dart_proteins(inputs, dart, hosts)
   same_interval <- distinct(authenticated, reference, short_label = as.character(short_label))
 
   host_inputs <- c("reference_taxonomy", "iphop_hosts", "sample_metadata")
