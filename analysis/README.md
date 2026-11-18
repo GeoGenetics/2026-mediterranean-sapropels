@@ -46,9 +46,7 @@ DV-Chl a/Chl a panels of Fig. 3 (`figures/fig3_photosynthesis` and
 (`figures/fig5a_viral_references`, `figures/fig5b_viral_hosts` and
 `figures/fig5d_viral_gene_functions`). Each figure is written as PDF and PNG.
 The samples in Figs 1 and 5 are ordered by Ward clustering of their community
-composition. Fig. 5d counts the DART-authenticated genes of all eleven samples;
-Supplementary Tables 8d and 8g keep those of the sapropel samples. The panels
-were arranged into the published figures by hand.
+composition. The panels were arranged into the published figures by hand.
 
 ## Scripts 06a–06d: Fig. 2
 

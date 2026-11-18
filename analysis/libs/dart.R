@@ -1,7 +1,6 @@
 # DART authentication of viral references and their proteins.
 
 event_levels <- c("Non-sapropel", "Sapropel1", "Sapropel3", "Sapropel5", "Sapropel6")
-sapropel_events <- event_levels[-1]
 
 # The parsed hhsuite files mix full hit rows with short per-query rows, so
 # they are read with fill.
@@ -150,9 +149,9 @@ host_families <- c(
 )
 
 # Genes that DART authenticates on their own (mean posterior >= 0.7, start
-# diversity > 0.3, positional score > 0.5) in the samples of the given events,
-# on references whose iPHoP host is one of the four bacterial families.
-authenticated_genes <- function(genes, samples, hosts, events = sapropel_events) {
+# diversity > 0.3, positional score > 0.5) in the paper samples, on references
+# whose iPHoP host is one of the four bacterial families.
+authenticated_genes <- function(genes, samples, hosts) {
   family_refs <- hosts |>
     filter(host_domain == "d__Bacteria", host_family %in% host_families) |>
     distinct(reference, host_family)
@@ -161,7 +160,6 @@ authenticated_genes <- function(genes, samples, hosts, events = sapropel_events)
     mutate(reference = sub("\\|.*$", "", gene)) |>
     filter(mean_posterior >= 0.7, start_diversity > 0.3, positional_score > 0.5) |>
     inner_join(select(samples, sample_hash, short_label, event), by = "sample_hash") |>
-    filter(event %in% events) |>
     inner_join(family_refs, by = "reference")
 }
 

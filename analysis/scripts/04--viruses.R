@@ -26,11 +26,5 @@ references <- fig5_references(
 draw_fig5a(references, key, tree, "figures/fig5a_viral_references")
 draw_fig5b(references, key, tree, "figures/fig5b_viral_hosts")
 
-# Panel d shows the genes authenticated in all samples; Supplementary Table 8d
-# keeps those of the sapropel samples.
-paper_key <- filter(samples$sample_key, !label %in% samples$removed)
-dart <- dart_samples(read_input("dart_sample_hashes", run$inputs), paper_key)
-hosts <- select_hosts(top_score_hosts(read_iphop(read_input("iphop_hosts", run$inputs))))
-proteins <- read_dart_proteins(run$inputs, dart, hosts, events = event_levels)
-draw_fig5d(proteins, read_input("pfam_go_categories", run$inputs), key, tree,
+draw_fig5d(tables$viral_proteins$data, read_input("pfam_go_categories", run$inputs), key, tree,
            "figures/fig5d_viral_gene_functions")

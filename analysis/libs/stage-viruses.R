@@ -25,8 +25,8 @@ read_imgvr <- function(inputs) {
     imgvr_metadata()
 }
 
-read_dart_proteins <- function(inputs, dart, hosts, events = sapropel_events) {
-  genes <- authenticated_genes(read_inputs_like("dart_genes_", inputs), dart, hosts, events)
+read_dart_proteins <- function(inputs, dart, hosts) {
+  genes <- authenticated_genes(read_inputs_like("dart_genes_", inputs), dart, hosts)
   protein_map <- read_input(
     "viral_protein_map", inputs, col_names = c("protein_id", "seq_n"), col_types = "cc"
   ) |>
