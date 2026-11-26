@@ -11,8 +11,8 @@ README).
 | `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c; Fig. 1a,b |
 | `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Fig. 1d; Extended Data Fig. 3 |
 | `04--viruses.R` | Viruses | Supplementary Tables 8a–8i; Fig. 5a, b and d |
-| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 9, 10a and 10b; Figs 3 and 4; Extended Data Figs 4–6 |
-| `06a`–`06d` | Taxonomic turnover and functional recurrence | Fig. 2; Supplementary Tables 12c and 12d |
+| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 6, 7a, 9, 10a, 10b, 11 and 12; Figs 3 and 4; Extended Data Figs 4–6 |
+| `06a`–`06d` | Taxonomic turnover and functional recurrence | Fig. 2; the results behind Supplementary Table 12 |
 | `07--supplementary-tables.R` | Supplementary workbooks | one TSV per workbook tab |
 
 ## Scripts 01–05: tables by part
@@ -116,6 +116,14 @@ two of three tools) are frozen per-genome results; the model and the
 annotation searches are not rerun here. The tables weight them by the
 community abundances computed here.
 
+The DiSCo DsrA and DsrB calls (Supplementary Table 7a), the oxygen-signature
+abundances (Supplementary Table 11) and the carrier-genus turnover by guild
+(Supplementary Table 12g) are frozen results. Supplementary Table 12a–12f is
+formatted from the outputs of scripts 06b–06d. Those outputs are registered
+under the `frozen_result` kind so that script 05 does not depend on the
+permutation runs; rerunning scripts 06b–06d with their fixed seeds rewrites
+the same files.
+
 ## Tables
 
 Each table records whether it is computed here (`derived`), copied from a
@@ -126,8 +134,8 @@ pipeline output (`passthrough`) or taken as supplied (`curated`).
 | 01 Samples and controls | sample key, removed libraries, sequencing summary, control taxa, control contaminants, geochemistry, core colour scans, high-resolution organic matter |
 | 02 Damage and community | damage assignments, reference-level community, eukaryote damage (all libraries, paper samples, summary) |
 | 03 Source tracking | mixing proportions for the global and Mediterranean source panels, Supplementary Table 5, ranges by event, public source and comparison metagenomes (Supplementary Table 5b), Extended Data Fig. 3 |
-| 04 Viruses | viral references, iPHoP hosts (Supplementary Tables 8a, 8e, 8f, 8i), DART authentication (Supplementary Table 8c), authenticated proteins (Supplementary Table 8d), host-family counts (Supplementary Table 8g), authentication crosswalk (Supplementary Table 8h), Fig. 5a, b and d |
-| 05 Carbon metabolism | SAP predictions of reference genomes (Supplementary Table 9), damaged-read CAZy support (Supplementary Table 10a), abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b), Figs 3 and 4, Extended Data Figs 4–6 |
+| 04 Viruses | viral references, iPHoP hosts (Supplementary Tables 8a, 8e, 8f, 8i), DART authentication (Supplementary Table 8c), authenticated proteins (Supplementary Table 8d), selected viral functions (Supplementary Table 8b), host-family counts (Supplementary Table 8g), authentication crosswalk (Supplementary Table 8h), Fig. 5a, b and d |
+| 05 Carbon metabolism | bulk pigments (Supplementary Table 6), DiSCo Dsr screen (Supplementary Table 7a), SAP predictions of reference genomes (Supplementary Table 9), damaged-read CAZy support (Supplementary Table 10a), abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b), oxygen-signature sensitivity (Supplementary Table 11), taxonomic turnover and functional recurrence (Supplementary Table 12), Figs 3 and 4, Extended Data Figs 4–6 |
 
 ## Tests
 

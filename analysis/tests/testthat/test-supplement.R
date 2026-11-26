@@ -7,7 +7,7 @@ test_that("tabs match the supplementary workbooks", {
   books <- list.files(supplement_dir, "^sup_table_.*\\.xlsx$", full.names = TRUE)
   tabs <- purrr::map(books, \(book) tibble::tibble(book = book, tab = readxl::excel_sheets(book))) |>
     purrr::list_rbind()
-  for (spec in specs) {
+  for (spec in purrr::keep(specs, \(s) is.null(s$blocks))) {
     book <- tabs$book[tabs$tab == spec$tab]
     expect_length(book, 1)
     object <- sheet_data(spec, tables)

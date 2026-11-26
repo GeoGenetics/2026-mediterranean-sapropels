@@ -17,24 +17,6 @@ synechococcus_clades <- tibble::tribble(
   "s__Synechococcus_C sp001040845", "S5", "I"
 )
 
-# Pathwise completeness of one module in the reference genomes.
-module_completeness <- function(paths, module) {
-  columns <- c("module", "genome_name", "pathwise_module_completeness", "enzyme_hits_in_module")
-  completeness <- purrr::map(paths, function(path) {
-    data.table::fread(
-      cmd = sprintf("zcat '%s' | awk -F'\\t' 'NR == 1 || $1 == \"%s\"'", path, module),
-      select = columns, colClasses = c(enzyme_hits_in_module = "character"), showProgress = FALSE
-    )
-  }) |>
-    data.table::rbindlist() |>
-    tibble::as_tibble() |>
-    rename(reference = genome_name)
-  if (anyDuplicated(completeness$reference)) {
-    cli::cli_abort("A reference has more than one completeness value for {.val {module}}.")
-  }
-  completeness
-}
-
 sapropel_key <- function(samples) {
   samples$sample_key |>
     filter(!label %in% samples$removed, grepl("^Sapropel", specific_feature)) |>

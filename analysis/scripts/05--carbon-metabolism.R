@@ -1,6 +1,9 @@
-# 05 - Carbon metabolism: SAP predictions of reference genomes (Supplementary
+# 05 - Carbon metabolism: bulk pigments (Supplementary Table 6), the Dsr screen
+# (Supplementary Table 7a), SAP predictions of reference genomes (Supplementary
 # Table 9), damaged-read CAZy support (Supplementary Table 10a),
 # abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b),
+# oxygen-signature sensitivity (Supplementary Table 11), taxonomic turnover and
+# functional recurrence (Supplementary Table 12, from the outputs of 06b-06d),
 # the photosynthesis panels of Fig. 3, the nitrogen-fixation panels of Fig. 4 and
 # the trajectory panels of Extended Data Figs 4 and 5 and Extended Data Fig. 6.
 #
@@ -14,7 +17,8 @@ run <- script_run()
 
 samples <- stage_samples(run$inputs)
 community <- stage_community(run$inputs, samples)
-write_build(stage_function(run$inputs, samples, community), run$inputs, file.path(run$out, "05-carbon-metabolism"))
+write_build(c(stage_function(run$inputs, samples, community), stage_turnover(run$inputs)), run$inputs,
+            file.path(run$out, "05-carbon-metabolism"))
 
 damage <- community$damage_assignments$data
 modules <- c(input_path("kegg_modules_gtdb", run$inputs), input_path("kegg_modules_other", run$inputs))

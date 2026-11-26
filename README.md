@@ -12,7 +12,7 @@ DNA from eastern Mediterranean sapropels, authenticated by DNA damage.
 │   │   └── extra/          # DART read-to-KO extraction behind the read-level profiles of Fig. 2
 │   ├── libs/               # R functions, one file per topic; libs/figures/ for the figures
 │   ├── config/             # library design and function guilds used by Fig. 2
-│   ├── curated/            # tables compiled by the authors (geochemistry, core colour scans, high-resolution organic matter, Pfam categories and their biological processes, chlorophyll ratios, heterocyst glycolipids and d15N)
+│   ├── curated/            # tables compiled by the authors (geochemistry, core colour scans, high-resolution organic matter, Pfam categories and their biological processes, chlorophyll ratios and bulk pigments, heterocyst glycolipids and d15N)
 │   ├── checks/             # checks that are not part of the build (seeded damage refit)
 │   ├── tests/              # unit and parity tests
 │   ├── inputs.tsv          # every input of the supplementary tables with its SHA-256
@@ -65,11 +65,11 @@ outputs and tests.
 | `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c; Fig. 1a,b |
 | `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Fig. 1d; Extended Data Fig. 3 |
 | `04--viruses.R` | Viruses | Supplementary Tables 8a–8i; Fig. 5a, b and d |
-| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 9, 10a and 10b; Figs 3 and 4; Extended Data Figs 4–6 |
+| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 6, 7a, 9, 10a, 10b, 11 and 12; Figs 3 and 4; Extended Data Figs 4–6 |
 | `06a--damaged-abundance.R` | Taxonomic turnover and functional recurrence | damaged prokaryote abundance per library (outputs distributed, see below) |
-| `06b--module-permutation-nulls.R` | | KEGG module trait-label permutation tests and event-pair distances (Supplementary Table 12c) |
+| `06b--module-permutation-nulls.R` | | KEGG module trait-label permutation tests and event-pair distances (Supplementary Table 12c, e, f) |
 | `06c--read-level-permutation-nulls.R` | | read-level (DART KEGG) version of the 06b tests (Supplementary Table 12d) |
-| `06d--fig2-turnover-function.R` | | Fig. 2 |
+| `06d--fig2-turnover-function.R` | | Fig. 2 (and Supplementary Table 12a, b) |
 | `07--supplementary-tables.R` | Supplementary workbooks | one TSV per workbook tab, from the tables of scripts 01–05 |
 
 ```bash

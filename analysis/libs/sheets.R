@@ -204,10 +204,49 @@ sheet_specs <- function(sample_key) {
       )
     ),
     sheet(
+      "6 - Pigments", "bulk_pigments",
+      "Supplementary Table 6. Bulk chlorophyll pigment composition",
+      "Chlorophyll pigment composition of bulk sediment. BChl a, bacteriochlorophyll a; DV-Chl a, divinyl chlorophyll a; Chl a, chlorophyll a.",
+      c(
+        Sample = "sample", Event = "event", `BChl a/Chl a (%)` = "bchl_a_to_chl_a",
+        `DV-Chl a/Chl a (%)` = "dv_chl_a_to_chl_a", `BChl a (% of pigment sum)` = "bchl_a_percent",
+        `DV-Chl a (% of pigment sum)` = "dv_chl_a_percent", `Chl a (% of pigment sum)` = "chl_a_percent"
+      )
+    ),
+    sheet(
+      "7a - Dsr screen", "dsr_screen",
+      "Supplementary Table 7a. Dsr classifications and pathway completeness for selected reference genomes",
+      "Reference genomes of four selected sulphur-associated genera, screened with DiSCo for dissimilatory sulphite reductase (DsrA, DsrB). Pathway completeness is for KEGG module M00596 (dissimilatory sulphate reduction). Filtered DiSCo result states whether the reference is present (Found) or absent (Not found) in the filtered DiSCo output. The 15 references with oxidative DsrA and DsrB and M00596 completeness ≥ 0.9 are the selected oxidative Dsr references of Supplementary Tables 7b and 7c.",
+      c(
+        Reference = "reference", Genus = "genus", `M00596 pathwise completeness` = "completeness",
+        `Completeness ≥ 0.9` = "passes", `Filtered DiSCo result` = "disco_result",
+        `DsrA classification` = "dsra", `DsrB classification` = "dsrb"
+      ),
+      \(data) dplyr::mutate(
+        data,
+        genus = strip_rank_prefix(genus), passes = ifelse(passes, "Yes", "No"),
+        dplyr::across(c(dsra, dsrb), \(x) dplyr::coalesce(x, "Not available"))
+      )
+    ),
+    sheet(
       "8a - Viral hosts", "viral_hosts_iphop",
       "Supplementary Table 8a. Predicted prokaryotic hosts of viral references",
       "Viral references detected in the study intervals with a prokaryotic host predicted by iPHoP (host genus model). For each reference the prediction with the highest confidence score is given; references with tied top scores are listed in Supplementary Table 8i. Number of top-score rows is the number of iPHoP predictions that share the highest confidence score. p__Viruses marks viral references without a phylum assignment.",
       host_columns[names(host_columns) != "Host evidence"], label_hosts
+    ),
+    sheet(
+      "8b - Selected functions", "viral_selected_functions",
+      "Supplementary Table 8b. Selected viral functions and reference authentication",
+      "Counts of DART-authenticated viral proteins with selected functions, by host family. Functions are named after their Pfam families (PF01701, PF02468, PF12689, PF00124 and PF00923). Columns with 'also' in the heading count the subset whose whole viral reference is also authenticated in the same interval (Supplementary Table 8h); Events also reference-authenticated is blank where there is no such subset. Proteins with conflicting annotations have a PHROG annotation that disagrees with the Pfam family; for the acid phosphatase family (PF12689), the PHROG annotation is phosphoheptose isomerase.",
+      c(
+        `Host family` = "host_family", `Selected function` = "selected_function",
+        `Number of distinct proteins` = "proteins", `Number of distinct references` = "references",
+        `Number of intervals` = "intervals", Events = "events", `Protein–interval pairs` = "protein_intervals",
+        `Proteins also reference-authenticated` = "proteins_also", `References also authenticated` = "references_also",
+        `Intervals also reference-authenticated` = "intervals_also",
+        `Events also reference-authenticated` = "events_also",
+        `Proteins with conflicting annotations` = "conflicting"
+      )
     ),
     sheet(
       "8c - Viral authentication", "viral_authentication",
@@ -336,7 +375,19 @@ sheet_specs <- function(sample_key) {
         References = "references"
       ),
       \(data) dplyr::mutate(data, event = event_label(event))
-    )
+    ),
+    sheet(
+      "11 - Oxygen sensitivity", "oxygen_sensitivity",
+      "Supplementary Table 11. Oxygen-signature sensitivity within bacterial and archaeal domains",
+      "Abundance of references carrying the selected oxygen-oxidase signatures (Methods) as a percentage of their domain's abundance, in the damaged fraction of each sample. Domain share is the domain's percentage of the damaged fraction's total abundance.",
+      c(
+        Sample = "sample", Fraction = "fraction", Domain = "domain", Abundance = "abundance",
+        `Oxygen-signature abundance` = "O_abundance",
+        `Oxygen signature within domain (%)` = "O_within_domain_percent",
+        `Domain share (%)` = "domain_share_percent"
+      )
+    ),
+    turnover_sheet()
   )
 }
 
@@ -345,15 +396,155 @@ sheet_data <- function(spec, tables) {
   if (is.null(spec$columns)) data else dplyr::select(data, dplyr::all_of(spec$columns))
 }
 
-# One TSV per workbook tab, laid out as the tab: title, legend, blank, header, rows.
+# Tables of a tab: one, or one per block of a stacked tab.
+sheet_tables <- function(spec) {
+  if (is.null(spec$blocks)) spec$table else purrr::map_chr(spec$blocks, "table")
+}
+
+# One TSV per workbook tab, laid out as the tab: title, legend, blank, header,
+# rows. A stacked tab repeats subtitle, header, rows, note and a blank line for
+# each block, and ends with a footer.
 write_sheets <- function(tables, dir) {
   dir.create(dir)
   specs <- sheet_specs(tables$sample_key$data)
   purrr::map(specs, function(spec) {
     path <- file.path(dir, paste0(spec$tab, ".tsv"))
     writeLines(c(spec$title, spec$legend, ""), path)
-    readr::write_tsv(sheet_data(spec, tables), path, na = "", append = TRUE, col_names = TRUE)
-    tibble::tibble(tab = spec$tab, table_id = spec$table, file = file.path("sheets", basename(path)))
+    if (is.null(spec$blocks)) {
+      readr::write_tsv(sheet_data(spec, tables), path, na = "", append = TRUE, col_names = TRUE)
+    } else {
+      for (block in spec$blocks) {
+        write(block$subtitle, path, append = TRUE)
+        readr::write_tsv(sheet_data(block, tables), path, na = "", append = TRUE, col_names = TRUE)
+        write(c(block$note, ""), path, append = TRUE)
+      }
+      write(spec$footer, path, append = TRUE)
+    }
+    tibble::tibble(tab = spec$tab, table_id = paste(sheet_tables(spec), collapse = ";"),
+                   file = file.path("sheets", basename(path)))
   }) |>
     purrr::list_rbind()
+}
+
+# Supplementary Table 12: stacked blocks 12a-12g, rounded to three decimals.
+event_pair_label <- function(x) sub("-", "–", x, fixed = TRUE)
+
+rank_label <- function(rank) {
+  dplyr::case_match(rank, "none" ~ "None (unrestricted)", "module" ~ "KEGG module", .default = tools::toTitleCase(rank))
+}
+
+round_sheet <- function(data) {
+  dplyr::mutate(data, dplyr::across(dplyr::where(is.double), \(x) round(x, 3)))
+}
+
+pair_columns <- c(`S1–S3` = "S1-S3", `S1–S5` = "S1-S5", `S1–S6` = "S1-S6", `S3–S5` = "S3-S5", `S3–S6` = "S3-S6",
+                  `S5–S6` = "S5-S6")
+
+null_columns <- c(
+  `Permutation restricted within` = "rank", `Abundance classes` = "classes",
+  `Observed (species − module)` = "observed", `Null mean` = "null_mean", `Null 2.5%` = "null_lo",
+  `Null 97.5%` = "null_hi", P = "p"
+)
+
+block <- function(table, subtitle, columns, prepare, note) {
+  list(table = table, subtitle = subtitle, columns = columns, prepare = \(data) round_sheet(prepare(data)), note = note)
+}
+
+turnover_sheet <- function() {
+  list(
+    tab = "12 - Turnover and recurrence",
+    title = "Supplementary Table 12. Taxonomic turnover and functional recurrence across sapropel events",
+    legend = "Results of the taxonomic turnover and functional recurrence analyses described in Supplementary Methods 1.10 and Supplementary Discussion 2.9, in blocks 12a–12h.",
+    blocks = list(
+      block(
+        "turnover_between_events", "12a. Bray–Curtis dissimilarity between events",
+        c(Profile = "profile", Level = "rank", Units = "units", Mean = "bc_mean", pair_columns),
+        \(data) dplyr::mutate(data, rank = rank_label(rank)),
+        "Damaged fraction, rarefied to the smallest interval total (1,290,233) and averaged over 20 draws. Units is the number of taxa or KEGG modules at each level. Genome-inferred module composition uses species carrier fractions of 261 complete KEGG modules. Read-level values use DART-supported reads with a KEGG orthologue that also mapped to a GTDB reference; the read-level module value (459 modules) is a mean over event pairs only."
+      ),
+      block(
+        "turnover_within_events", "12b. Within-event Bray–Curtis dissimilarity (replicate floor)",
+        c(Level = "profile", S1 = "S1", S3 = "S3", S5 = "S5", Mean = "mean"),
+        \(data) dplyr::mutate(data, profile = dplyr::case_match(
+          profile,
+          "module" ~ "KEGG module (species carrier fraction)", "module_all" ~ "KEGG module (all references)",
+          "module_bacteria" ~ "KEGG module (bacterial references)",
+          "module_archaea" ~ "KEGG module (archaeal references)", .default = tools::toTitleCase(profile)
+        )),
+        "Dissimilarity between the two intervals of each event sampled twice."
+      ),
+      block(
+        "turnover_module_nulls", "12c. Permutation test, genome-inferred module composition",
+        c(null_columns, `Expected share of abundance reassigned` = "expected_share_moved"),
+        \(data) dplyr::mutate(data, rank = rank_label(rank)),
+        "Module content permuted among species within abundance classes, 1,000 permutations applied to all 20 draws. One-sided P = (1 + number of permuted values ≤ observed)/1,001. Expected share of abundance reassigned is the abundance-weighted expected proportion of counts that receive the module content of another species, Σ w(1 − 1/k) over permutation strata with abundance share w and k species."
+      ),
+      block(
+        "turnover_read_nulls", "12d. Permutation test, read-level module composition", null_columns,
+        \(data) dplyr::mutate(data, rank = rank_label(rank)),
+        "Damaged DART-supported reads with a KEGG orthologue that also mapped to a GTDB reference; same test as 12c."
+      ),
+      block(
+        "turnover_domain_pairs", "12e. Between-event dissimilarity by domain",
+        c(References = "subset", Profile = "profile", `References (n)` = "references", pair_columns),
+        \(data) dplyr::mutate(data, subset = dplyr::case_match(subset, "all" ~ "All", "bacteria" ~ "Bacteria", "archaea" ~ "Archaea"), profile = rank_label(profile)),
+        "Data for Fig. 2c. Damaged fraction, rarefied to the smallest interval total and averaged over 20 draws, as in 12a. KEGG module values use the module content of all, bacterial or archaeal references rather than species carrier fractions (12a); the replicate floor of each subset is in 12b."
+      ),
+      block(
+        "turnover_covariates", "12f. Correlation of between-event dissimilarity with age and SST differences",
+        c(Dissimilarity = "distance", Covariate = "covariate", `Pearson r` = "r", `Event pairs` = "pairs"),
+        \(data) dplyr::mutate(
+          data,
+          distance = dplyr::case_match(
+            distance,
+            "bc_genus" ~ "Genus", "bc_species" ~ "Species",
+            "bc_module_genus_carrier_fraction" ~ "KEGG module, genus carrier fraction",
+            "bc_module_genus_whole_unit" ~ "KEGG module, genus whole unit",
+            "bc_module_species_carrier_fraction" ~ "KEGG module, species carrier fraction (main)",
+            "bc_module_carrier_exact" ~ "KEGG module, exact carriers",
+            "bc_guild_carrier_exact" ~ "Guild carriers, exact"
+          ),
+          covariate = dplyr::case_match(
+            covariate,
+            "d_sst" ~ "Alkenone SST difference (GeoB15103)", "d_sst_967" ~ "SST difference (ODP Site 967)",
+            "d_age_ka" ~ "Age difference (kyr)"
+          )
+        ),
+        "Reported without P values: six event pairs allow only 24 permutations of event labels. Age and SST differences covary."
+      ),
+      block(
+        "turnover_event_covariates", "12f (continued). Event-pair covariates",
+        c(`Event pair` = "pair", `Age difference (kyr)` = "d_age_ka", `Alkenone SST difference (°C)` = "d_sst",
+          `SST difference, ODP Site 967 (°C)` = "d_sst_967"),
+        \(data) dplyr::mutate(data, pair = event_pair_label(pair)),
+        NULL
+      ),
+      block(
+        "carrier_turnover", "12g. Turnover of carrier genera by guild",
+        c(Guild = "function_key", Compartment = "compartment", `Jaccard, within events` = "within_event",
+          `Jaccard, between events` = "between_events", `Between − within` = "statistic", P = "p", q = "q"),
+        \(data) dplyr::mutate(
+          data,
+          function_key = dplyr::case_match(
+            function_key,
+            "oxygenic_photosynthesis" ~ "Oxygenic photosynthesis",
+            "anoxygenic_photosynthesis" ~ "Anoxygenic photosynthesis",
+            "nitrogen_fixation" ~ "Nitrogen fixation", "nitrification" ~ "Nitrification",
+            "denitrification" ~ "Denitrification", "nitrate_reduction" ~ "Dissimilatory nitrate reduction",
+            "assimilatory_nitrate_reduction" ~ "Assimilatory nitrate reduction",
+            "sulfate_reduction" ~ "Dsr-associated sulphur cycling (oxidative)",
+            "methanogenesis" ~ "Methane-route (MCR) metabolism", "community" ~ "Whole community",
+            "compartment:water_column" ~ "Water-column guilds", "compartment:sediment" ~ "Sediment guilds",
+            "core (median, guild modules excluded)" ~ "Core modules (median, guild modules excluded)"
+          ),
+          compartment = dplyr::case_match(
+            compartment,
+            "water_column" ~ "Water column", "sediment" ~ "Sediment", "unassigned" ~ "Unassigned"
+          )
+        ),
+        "Carrier genera retained at least one damaged count after rarefaction (100 draws). Intervals of S1, S3 and S5; the null distribution is formed by the 15 pairings of these six intervals, so the smallest attainable P is 0.067. q, Benjamini–Hochberg; q is blank for the four summary rows, and P is blank for core modules. Methane-route (MCR) carriers include Methanoperedens."
+      )
+    ),
+    footer = "Values are rounded to three decimal places."
+  )
 }

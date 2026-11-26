@@ -1,4 +1,5 @@
-# Genome- and read-level carbon metabolism: SAP predictions and CAZy families.
+# Genome- and read-level carbon metabolism: SAP predictions, CAZy families,
+# bulk pigments, the Dsr screen and oxygen-signature sensitivity.
 
 # CAZy families reported, with their functional group and main substrate.
 cazy_families <- tibble::tribble(
@@ -95,4 +96,44 @@ cazy_genome_estimates <- function(community, ref_families, samples) {
     ) |>
     arrange(event, label, factor(family, cazy_families$family)) |>
     rename(sample = label)
+}
+
+# Pathwise completeness of one module in the reference genomes.
+module_completeness <- function(paths, module) {
+  columns <- c("module", "genome_name", "pathwise_module_completeness", "enzyme_hits_in_module")
+  completeness <- purrr::map(paths, function(path) {
+    data.table::fread(
+      cmd = sprintf("zcat '%s' | awk -F'\\t' 'NR == 1 || $1 == \"%s\"'", path, module),
+      select = columns, colClasses = c(enzyme_hits_in_module = "character"), showProgress = FALSE
+    )
+  }) |>
+    data.table::rbindlist() |>
+    tibble::as_tibble() |>
+    rename(reference = genome_name)
+  if (anyDuplicated(completeness$reference)) {
+    cli::cli_abort("A reference has more than one completeness value for {.val {module}}.")
+  }
+  completeness
+}
+
+# Pigment ratios to chlorophyll a and shares of the pigment sum, in percent.
+bulk_pigments <- function(pigments) {
+  pigments |>
+    transmute(
+      sample, event,
+      bchl_a_to_chl_a = 100 * bchl_a_percent / chl_a_percent,
+      dv_chl_a_to_chl_a = 100 * dv_chl_a_percent / chl_a_percent,
+      bchl_a_percent, dv_chl_a_percent, chl_a_percent
+    )
+}
+
+# DiSCo DsrA and DsrB calls of the screened references with their genus and
+# M00596 completeness.
+dsr_screen <- function(calls, completeness, community) {
+  calls |>
+    inner_join(select(completeness, reference, completeness = pathwise_module_completeness),
+               by = "reference", relationship = "one-to-one", unmatched = c(x = "error", y = "drop")) |>
+    inner_join(distinct(community, reference, genus), by = "reference",
+               relationship = "one-to-one", unmatched = c(x = "error", y = "drop")) |>
+    transmute(reference, genus, completeness, passes = completeness >= 0.9, disco_result, dsra, dsrb)
 }

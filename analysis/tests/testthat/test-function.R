@@ -26,3 +26,21 @@ test_that("a run keeps its role in each SourceTracker panel", {
   expect_equal(out$mediterranean_panel, c("Reference", "Comparison", NA))
   expect_equal(out$environment, c("root:B", "root:C", "root:A"))
 })
+
+test_that("selected viral functions count the reference-authenticated subset and annotation conflicts", {
+  proteins <- tibble::tibble(
+    protein_id = c("p1", "p1", "p2", "p3"), reference = c("r1", "r1", "r2", "r3"),
+    pfam_acc = c("PF12689.10", "PF12689.10", "PF12689.10", "PF00001.1"),
+    phrog_annotation = c("phosphoheptose isomerase", "phosphoheptose isomerase", NA, NA),
+    short_label = c("A", "B", "A", "A"), host_family = "f__X"
+  )
+  authenticated <- tibble::tibble(reference = "r1", short_label = factor("B"))
+  samples <- tibble::tibble(short_label = c("A", "B"), event = factor(c("Sapropel3", "Sapropel1")))
+  out <- viral_selected_functions(proteins, authenticated, samples)
+  expect_equal(nrow(out), 1)
+  expect_equal(unlist(out[c("proteins", "references", "intervals", "protein_intervals")]), c(2, 2, 2, 3),
+               ignore_attr = TRUE)
+  expect_equal(out$events, "S1;S3")
+  expect_equal(unlist(out[c("proteins_also", "intervals_also", "conflicting")]), c(1, 1, 1), ignore_attr = TRUE)
+  expect_equal(out$events_also, "S1")
+})

@@ -2,7 +2,8 @@
 #
 # SAP predictions and reference-genome CAZy counts are frozen per-genome
 # results; read-level CAZy support comes from DART damage-annotated dbCAN runs
-# of the sapropel samples.
+# of the sapropel samples. Bulk pigments are curated; DiSCo Dsr calls and the
+# oxygen-signature abundances are frozen results.
 
 stage_function <- function(inputs, samples, community) {
   paper_key <- filter(samples$sample_key, !label %in% samples$removed)
@@ -49,6 +50,28 @@ stage_function <- function(inputs, samples, community) {
       "Abundance-weighted CAZy copies of damaged reference genomes by sapropel sample",
       "derived", c("cazy_reference_families", "lca_summary", "mapping_summary", "sample_metadata"),
       "Imputed from reference genomes; not read evidence, activity or flux."
+    ),
+    bulk_pigments = supp_table(
+      "bulk_pigments", bulk_pigments(read_input("bulk_pigments", inputs)),
+      "Bulk chlorophyll pigment composition of the sapropel samples",
+      "derived", "bulk_pigments"
+    ),
+    dsr_screen = supp_table(
+      "dsr_screen",
+      dsr_screen(
+        read_input("disco_dsr_calls", inputs),
+        module_completeness(c(input_path("kegg_modules_gtdb", inputs), input_path("kegg_modules_other", inputs)),
+                            "M00596"),
+        community_data
+      ),
+      "DiSCo Dsr classifications and M00596 completeness of screened references",
+      "derived", c("disco_dsr_calls", "kegg_modules_gtdb", "kegg_modules_other", "lca_summary", "mapping_summary")
+    ),
+    oxygen_sensitivity = supp_table(
+      "oxygen_sensitivity",
+      filter(read_input("oxygen_within_domain", inputs), fraction == "Damaged", sample %in% sapropels$sample),
+      "Oxygen-signature abundance within the archaeal and bacterial domains, damaged fraction",
+      "passthrough", "oxygen_within_domain"
     )
   )
 }

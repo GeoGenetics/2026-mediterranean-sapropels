@@ -200,3 +200,40 @@ authentication_crosswalk <- function(proteins, authenticated) {
       same_interval_reference_authenticated = coalesce(same_interval_reference_authenticated, FALSE)
     )
 }
+
+# Pfam families of the selected viral functions, and PHROG annotations that
+# contradict the Pfam family.
+selected_viral_functions <- c(
+  PF01701 = "Photosystem I subunit PsaJ", PF02468 = "Photosystem II protein PsbN",
+  PF12689 = "Acid phosphatase (ambiguous annotation)", PF00124 = "Photosynthetic reaction-centre protein",
+  PF00923 = "Transaldolase/fructose-6-phosphate aldolase family"
+)
+conflicting_phrog <- c(PF12689 = "phosphoheptose isomerase")
+
+# Proteins with a selected function by host family, overall and for the subset
+# whose reference is also authenticated in the same interval.
+viral_selected_functions <- function(proteins, authenticated, samples) {
+  same_interval <- distinct(authenticated, reference, short_label = as.character(short_label), also = TRUE)
+  events <- distinct(samples, short_label, event = event_label(as.character(event)))
+  joined_events <- function(event) if (length(event)) paste(sort(unique(event)), collapse = ";") else NA_character_
+  proteins |>
+    mutate(pfam = sub("\\.\\d+$", "", pfam_acc)) |>
+    filter(pfam %in% names(selected_viral_functions)) |>
+    left_join(same_interval, by = c("reference", "short_label"), relationship = "many-to-one") |>
+    inner_join(events, by = "short_label", relationship = "many-to-one") |>
+    mutate(
+      also = coalesce(also, FALSE),
+      conflict = coalesce(phrog_annotation == conflicting_phrog[pfam], FALSE)
+    ) |>
+    summarise(
+      proteins = n_distinct(protein_id), references = n_distinct(reference),
+      intervals = n_distinct(short_label), events = joined_events(event),
+      protein_intervals = n_distinct(protein_id, short_label),
+      proteins_also = n_distinct(protein_id[also]), references_also = n_distinct(reference[also]),
+      intervals_also = n_distinct(short_label[also]), events_also = joined_events(event[also]),
+      conflicting = n_distinct(protein_id[conflict]),
+      .by = c(host_family, pfam)
+    ) |>
+    arrange(host_family, match(pfam, names(selected_viral_functions))) |>
+    mutate(selected_function = unname(selected_viral_functions[pfam]), .after = pfam)
+}

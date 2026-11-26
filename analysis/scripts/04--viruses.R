@@ -1,6 +1,7 @@
 # 04 - Viruses: viral references and iPHoP hosts (Supplementary Tables 8a, 8e,
-# 8f, 8i), DART authentication (8c), authenticated proteins (8d), host-family
-# counts (8g), the authentication crosswalk (8h) and Fig. 5a, b and d.
+# 8f, 8i), selected viral functions (8b), DART authentication (8c),
+# authenticated proteins (8d), host-family counts (8g), the authentication
+# crosswalk (8h) and Fig. 5a, b and d.
 #
 # Outputs: output/04-viruses/, figures/
 #

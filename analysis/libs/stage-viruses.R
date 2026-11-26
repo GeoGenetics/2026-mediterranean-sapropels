@@ -115,6 +115,12 @@ stage_viruses <- function(inputs, samples, damage) {
       "iPHoP predictions with tied top confidence scores",
       "derived", "iphop_hosts"
     ),
+    viral_selected_functions = supp_table(
+      "viral_selected_functions", viral_selected_functions(proteins, authenticated, dart),
+      "DART-authenticated viral proteins with selected functions, by host family",
+      "derived", protein_inputs,
+      "Gene-level and whole-reference authentication are different kinds of evidence."
+    ),
     viral_authentication = supp_table(
       "viral_authentication", authenticated,
       "DART authentication of viral references by sample",

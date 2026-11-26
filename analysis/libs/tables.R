@@ -27,11 +27,15 @@ supplementary_numbers <- c(
   damage_assignments = "4", community_detailed = "4",
   sourcetracker_global = "5", sourcetracker_s5 = "5", sourcetracker_event_ranges = "5",
   sourcetracker_mediterranean = "5", sourcetracker_accessions = "5b",
-  viral_references = "8", viral_hosts = "8", viral_hosts_iphop = "8a",
+  bulk_pigments = "6", dsr_screen = "7a",
+  viral_references = "8", viral_hosts = "8", viral_hosts_iphop = "8a", viral_selected_functions = "8b",
   viral_authentication = "8c", viral_proteins = "8d", viral_hosts_paper = "8e",
   viral_host_universes = "8f", viral_family_counts = "8g",
   viral_authentication_crosswalk = "8h", viral_host_ties = "8i",
-  sap_references = "9", cazy_reads = "10a", cazy_genomes = "10b"
+  sap_references = "9", cazy_reads = "10a", cazy_genomes = "10b", oxygen_sensitivity = "11",
+  turnover_between_events = "12a", turnover_within_events = "12b", turnover_module_nulls = "12c",
+  turnover_read_nulls = "12d", turnover_domain_pairs = "12e", turnover_covariates = "12f",
+  turnover_event_covariates = "12f", carrier_turnover = "12g"
 )
 
 supplementary_number <- function(id) unname(supplementary_numbers[id])
@@ -67,6 +71,7 @@ build_tables <- function(inputs) {
     community,
     stage_sourcetracker(inputs, samples),
     stage_viruses(inputs, samples, community$damage_assignments$data),
-    stage_function(inputs, samples, community)
+    stage_function(inputs, samples, community),
+    stage_turnover(inputs)
   )
 }

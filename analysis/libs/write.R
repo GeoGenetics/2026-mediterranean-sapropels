@@ -27,7 +27,7 @@ write_supplement <- function(out_root, out_dir) {
     purrr::set_names(purrr::map(rds, \(file) list(data = readRDS(file))), ids)
   }) |>
     unlist(recursive = FALSE)
-  needed <- purrr::map_chr(sheet_specs(tables$sample_key$data), "table")
+  needed <- unlist(purrr::map(sheet_specs(tables$sample_key$data), sheet_tables))
   if (!all(needed %in% names(tables))) {
     cli::cli_abort("Missing tables {.val {setdiff(needed, names(tables))}}: run scripts 01-05 first.")
   }
