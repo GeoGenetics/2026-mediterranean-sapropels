@@ -56,7 +56,6 @@ elif config["rename_reads"] == "":
 
 if not isinstance(config["rename_reads"], bool):
     raise ValueError("The parameter rename_reads only can be 'True' or 'False'")
-    exit(1)
 
 sample_table_read = pd.read_table(
     config["sample_file_read"], sep="\t", lineterminator="\n"
@@ -65,7 +64,6 @@ sample_table_read = pd.read_table(
 # let's check that the basic columns are present
 if not all(item in sample_table_read.columns for item in ["label", "file"]):
     raise ValueError("The sample table must contain the columns 'label' and 'file'")
-    exit(1)
 
 # By default all studies are treated as ancient
 if not "study_type" in sample_table_read.columns:
@@ -74,14 +72,12 @@ if not "study_type" in sample_table_read.columns:
 # Check if element in column is different from list, if not exit with error
 if not all(item in ["ancient", "modern"] for item in sample_table_read.study_type):
     raise ValueError("The column 'study_type' must contain only 'ancient' or 'modern'")
-    exit(1)
 
 # if derep_reads is not present, set it to True
 true_or_false_cond = [True, False]
 if "derep_reads" in config:
     if not config["derep_reads"] in true_or_false_cond:
         raise ValueError("The parameter derep_reads only can be 'True' or 'False'")
-        exit(1)
 else:
     config["derep_reads"] = True
 
@@ -93,8 +89,7 @@ elif config["derep_reads"] is False:
 # if derep_reads is not present, set it to True
 if "use_vsearch" in config:
     if not config["use_vsearch"] in true_or_false_cond:
-        raise ValueError("The parameter derep_reads only can be 'True' or 'False'")
-        exit(1)
+        raise ValueError("The parameter use_vsearch only can be 'True' or 'False'")
 else:
     config["use_vsearch"] = False
 
@@ -110,11 +105,10 @@ if "extend_reads" in config:
         raise ValueError(
             "The parameter extend_reads only can be 'True', 'False' or 'auto'"
         )
-        exit(1)
 else:
     config["extend_reads"] = True
 
-# Let's check if we extend or not based on the column study_type
+# 'auto' extends the reads of ancient samples only
 if config["extend_reads"] is True:
     sample_table_read["extend_reads"] = "TRUE"
 elif config["extend_reads"] is False:
@@ -150,7 +144,6 @@ elif config["remove_bam"] == "":
 
 if not isinstance(config["remove_bam"], bool):
     raise ValueError("The parameter remove_bam only can be 'True' or 'False'")
-    exit(1)
 
 if config["remove_bam"] is True:
     config["remove_bam"] = "TRUE"
@@ -166,7 +159,6 @@ elif config["remove_fastq"] == "":
 
 if not isinstance(config["remove_fastq"], bool):
     raise ValueError("The parameter remove_fastq only can be 'True' or 'False'")
-    exit(1)
 
 if config["remove_fastq"] is True:
     config["remove_fastq"] = "TRUE"
@@ -178,7 +170,6 @@ if not (set(config["profiling_data_input"]).issubset(set(valid_fastq_input))):
     raise ValueError(
         "The parameter profiling_data_input only can be 'raw' or 'standard'"
     )
-    exit(1)
 
 if "profiling_data_input" not in config:
     config["profiling_data_input"] = ["standard"]

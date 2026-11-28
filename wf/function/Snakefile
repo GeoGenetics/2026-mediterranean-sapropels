@@ -44,7 +44,6 @@ rule all:
 
 # --- DART predict: reads directly from fqdup derep output ---
 rule dart_predict:
-    """Predict genes from reads using DART — input: fqdup derep fastq"""
     input:
         reads=lambda wc: config["sdir"] + "/" + sample_table_read.file[wc.smp],
     output:
