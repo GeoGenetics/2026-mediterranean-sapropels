@@ -20,8 +20,8 @@
 # traits are conserved within the rank. moved = sum of unit shares x (1 - 1/k).
 #
 # Outputs (results/):
-#   04_dart_read_nulls.tsv   per read set, feature level, unit, rank and strata
-#   04_provenance.tsv        input sha256, seed, permutations
+#   dart_read_nulls.tsv      per read set, feature level, unit, rank and strata
+#   read_nulls_provenance.tsv  input sha256, seed, permutations
 #
 # Run from analysis/: OPENBLAS_NUM_THREADS=1 Rscript scripts/06c--read-level-permutation-nulls.R
 

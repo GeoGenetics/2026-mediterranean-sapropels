@@ -1,3 +1,5 @@
+# Sheets of the sample metadata workbook (data/metadata/samples.xlsx).
+
 library(tidyverse)
 library(readxl)
 get_metadata <- function(file) {

@@ -48,15 +48,15 @@
 #    one, to ask whether a functional shift is carried by one domain.
 #
 # Outputs (results/):
-#   03_module_omnibus.tsv     per null, unit, membership and band: gap vs permutations
-#   03_module_stability.tsv   per module, metric and membership: observed,
+#   module_omnibus.tsv        per null, unit, membership and band: gap vs permutations
+#   module_stability.tsv      per module, metric and membership: observed,
 #                              permutation mean, nominal p (descriptive)
-#   03_event_pairs.tsv        per event pair: distances and covariates
-#   03_sst_mantel.tsv         per distance and covariate: r (descriptive)
-#   03_rank_nulls.tsv         per unit, stratifying rank, abundance strata and band:
+#   event_pairs.tsv           per event pair: distances and covariates
+#   sst_mantel.tsv            per distance and covariate: r (descriptive)
+#   rank_nulls.tsv            per unit, stratifying rank, abundance strata and band:
 #                              gap vs permutations, share of counts moved
-#   03_domain_pairs.tsv       per domain subset and profile: event-pair Bray-Curtis
-#   03_provenance.tsv         input sha256, seeds, draws, permutations
+#   domain_pairs.tsv          per domain subset and profile: event-pair Bray-Curtis
+#   module_nulls_provenance.tsv  input sha256, seeds, draws, permutations
 #
 # Run from analysis/: Rscript scripts/06b--module-permutation-nulls.R
 

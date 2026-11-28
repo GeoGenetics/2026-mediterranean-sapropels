@@ -100,16 +100,3 @@ recover_eukaryote_damage <- function(taxonomy_euk, fits, sample_key) {
     mutate(included_in_paper = !is.na(sample))
 }
 
-# Eukaryote species with fit-based damage; bad fits have no damage value.
-classify_eukaryote_damage <- function(taxonomy_euk, fits) {
-  taxonomy_euk |>
-    filter(rank == "species") |>
-    rename(nreads = n_reads) |>
-    inner_join(
-      fits |>
-        rename(taxid = tax_name) |>
-        mutate(damage = if_else(fit == "bad", NA_real_, A_b)),
-      by = c("label", "taxid"), relationship = "one-to-one"
-    ) |>
-    split_tax_path()
-}

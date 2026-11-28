@@ -1,7 +1,7 @@
 # Multivariate hypergeometric subsample of `depth` counts (sequential rhyper),
 # the same distribution as drawing `depth` reads without replacement.
-# ceiling: static libstdc++ because the C++ compiler on PATH is newer than the
-# R env's runtime; upgrade: build with the R env's own toolchain.
+# Linked statically so the helper loads when the compiler's libstdc++ is newer
+# than the one R runs with.
 Sys.setenv(PKG_LIBS = "-static-libstdc++ -static-libgcc")
 Rcpp::cppFunction('IntegerVector rarefy_col(IntegerVector x, int depth) {
     double rem = 0;

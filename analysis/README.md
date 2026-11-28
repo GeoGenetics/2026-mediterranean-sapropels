@@ -131,9 +131,9 @@ pipeline output (`passthrough`) or taken as supplied (`curated`).
 
 | Script | Tables |
 |---|---|
-| 01 Samples and controls | sample key, removed libraries, sequencing summary, control taxa, control contaminants, geochemistry, core colour scans, high-resolution organic matter |
-| 02 Damage and community | damage assignments, reference-level community, eukaryote damage (all libraries, paper samples, summary) |
-| 03 Source tracking | mixing proportions for the global and Mediterranean source panels, Supplementary Table 5, ranges by event, public source and comparison metagenomes (Supplementary Table 5b), Extended Data Fig. 3 |
+| 01 Samples and controls | sample key, removed libraries, sequencing summary, control taxa, control contaminants, geochemistry, core colour scans, high-resolution organic matter, Extended Data Figs 1 and 2 |
+| 02 Damage and community | damage assignments, reference-level community, eukaryote damage (all libraries, paper samples, summary), Fig. 1a, b |
+| 03 Source tracking | mixing proportions for the global and Mediterranean source panels, Supplementary Table 5, ranges by event, public source and comparison metagenomes (Supplementary Table 5b), Fig. 1d, Extended Data Fig. 3 |
 | 04 Viruses | viral references, iPHoP hosts (Supplementary Tables 8a, 8e, 8f, 8i), DART authentication (Supplementary Table 8c), authenticated proteins (Supplementary Table 8d), selected viral functions (Supplementary Table 8b), host-family counts (Supplementary Table 8g), authentication crosswalk (Supplementary Table 8h), Fig. 5a, b and d |
 | 05 Carbon metabolism | bulk pigments (Supplementary Table 6), DiSCo Dsr screen and the selected oxidative Dsr references (Supplementary Tables 7a–7c), SAP predictions of reference genomes (Supplementary Table 9), damaged-read CAZy support (Supplementary Table 10a), abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b), oxygen-signature sensitivity (Supplementary Table 11), taxonomic turnover and functional recurrence (Supplementary Table 12), Figs 3 and 4, Extended Data Figs 4–6 |
 

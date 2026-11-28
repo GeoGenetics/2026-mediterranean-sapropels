@@ -5,12 +5,12 @@
 # data/function/cazy-reference-20261105/filtered_refs_abundance.tsv.
 #
 # Outputs (results/):
-#   02_samples.tsv           per-sample settings, age, TOC, Mo/Al, porewater HS
-#   02_abundance.tsv.gz      label, reference, is_dmg, abundance, total_abundance
+#   damaged_samples.tsv      per-sample settings, age, TOC, Mo/Al, porewater HS
+#   damaged_abundance.tsv.gz label, reference, is_dmg, abundance, total_abundance
 #                            (same layout as filtered_refs_abundance.tsv)
-#   02_read_table.tsv        reads and references per sample and blank, with
+#   damaged_read_table.tsv   reads and references per sample and blank, with
 #                            the damage floor grid
-#   02_provenance.tsv        input sha256, damage gate, R version
+#   damaged_abundance_provenance.tsv  input sha256, damage gate, R version
 # Also writes config/sample_design.tsv (libs/figures/cores.R get_sample_design()), the
 # reviewed library table that selects the samples and blanks used here.
 #
