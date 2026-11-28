@@ -82,7 +82,7 @@ sheets <- list(
       filter(`Internal name by DOM` %in% samples) |>
       select(
         `Sample ID`, `Internal name by DOM`, `d13C TOC`, TOC, `C/N mol`,
-        `Al t`, `Ba t`, `Mg t`, `Ti t`, `Mo t`, `V t`
+        `Al t`, `Ba t`, `Mg t`, HS, `Ti t`, `Mo t`, `V t`
       )
   }
 )

@@ -1,5 +1,5 @@
 input_id	path	sha256	bytes	kind	description
-sample_metadata	data/metadata/samples.xlsx	d57d28a74c31c72d36c9f1e96eface50e67ddc728f704ec213919ac74e59cfa3	18049	primary	Sample, core, site, dating and geochemistry metadata (five sheets)
+sample_metadata	data/metadata/samples.xlsx	d20c57807300de7cdc12334bfc91652cd2243db8625d270794a7ac75cfa332bd	18101	primary	Sample, core, site, dating and geochemistry metadata (five sheets)
 seqkit_initial	data/sequencing/stats-initial.tsv.gz	5c323f93c4c0fe5e21765c47d6aaa0562a76941cac2b7e89a34effcc15731772	1398	pipeline_output	seqkit stats of reads after adapter trimming and merging
 seqkit_extension	data/sequencing/stats-extension.tsv.gz	fc7b31be02c6dc6563496c4a3409c96eeb028b1a742009eefb76663e081fbbb4	1468	pipeline_output	seqkit stats of reads after extension
 seqkit_derep	data/sequencing/stats-derep.tsv.gz	93a07fcc74cd3c5af59cf5b687205c64a9e71d3c3dce6e6f2883409ba80ab617	1306	pipeline_output	seqkit stats of dereplicated reads

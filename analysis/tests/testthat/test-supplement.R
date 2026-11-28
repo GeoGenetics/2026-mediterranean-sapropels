@@ -10,6 +10,7 @@ test_that("tabs match the supplementary workbooks", {
   for (spec in purrr::keep(specs, \(s) is.null(s$blocks))) {
     book <- tabs$book[tabs$tab == spec$tab]
     expect_length(book, 1)
+    if (length(book) != 1) next
     object <- sheet_data(spec, tables)
     expected <- read_supplement_sheet(book, spec$tab)
     expect_identical(names(expected), names(object), label = spec$tab)
