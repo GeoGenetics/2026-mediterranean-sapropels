@@ -11,7 +11,7 @@ README).
 | `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c; Fig. 1a,b |
 | `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Fig. 1d; Extended Data Fig. 3 |
 | `04--viruses.R` | Viruses | Supplementary Tables 8a–8i; Fig. 5a, b and d |
-| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 6, 7a, 9, 10a, 10b, 11 and 12; Figs 3 and 4; Extended Data Figs 4–6 |
+| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 6, 7a–7c, 9, 10a, 10b, 11 and 12; Figs 3 and 4; Extended Data Figs 4–6 |
 | `06a`–`06d` | Taxonomic turnover and functional recurrence | Fig. 2; the results behind Supplementary Table 12 |
 | `07--supplementary-tables.R` | Supplementary workbooks | one TSV per workbook tab |
 
@@ -135,7 +135,7 @@ pipeline output (`passthrough`) or taken as supplied (`curated`).
 | 02 Damage and community | damage assignments, reference-level community, eukaryote damage (all libraries, paper samples, summary) |
 | 03 Source tracking | mixing proportions for the global and Mediterranean source panels, Supplementary Table 5, ranges by event, public source and comparison metagenomes (Supplementary Table 5b), Extended Data Fig. 3 |
 | 04 Viruses | viral references, iPHoP hosts (Supplementary Tables 8a, 8e, 8f, 8i), DART authentication (Supplementary Table 8c), authenticated proteins (Supplementary Table 8d), selected viral functions (Supplementary Table 8b), host-family counts (Supplementary Table 8g), authentication crosswalk (Supplementary Table 8h), Fig. 5a, b and d |
-| 05 Carbon metabolism | bulk pigments (Supplementary Table 6), DiSCo Dsr screen (Supplementary Table 7a), SAP predictions of reference genomes (Supplementary Table 9), damaged-read CAZy support (Supplementary Table 10a), abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b), oxygen-signature sensitivity (Supplementary Table 11), taxonomic turnover and functional recurrence (Supplementary Table 12), Figs 3 and 4, Extended Data Figs 4–6 |
+| 05 Carbon metabolism | bulk pigments (Supplementary Table 6), DiSCo Dsr screen and the selected oxidative Dsr references (Supplementary Tables 7a–7c), SAP predictions of reference genomes (Supplementary Table 9), damaged-read CAZy support (Supplementary Table 10a), abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b), oxygen-signature sensitivity (Supplementary Table 11), taxonomic turnover and functional recurrence (Supplementary Table 12), Figs 3 and 4, Extended Data Figs 4–6 |
 
 ## Tests
 

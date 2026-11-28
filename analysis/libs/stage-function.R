@@ -27,6 +27,13 @@ stage_function <- function(inputs, samples, community) {
   }
 
   community_data <- community$community_detailed$data
+  screen <- dsr_screen(
+    read_input("disco_dsr_calls", inputs),
+    module_completeness(c(input_path("kegg_modules_gtdb", inputs), input_path("kegg_modules_other", inputs)), "M00596"),
+    community_data
+  )
+  contributors <- dsr_contributors(community_data, screen)
+  dsr_inputs <- c("disco_dsr_calls", "kegg_modules_gtdb", "kegg_modules_other", "lca_summary", "mapping_summary")
   list(
     sap_references = supp_table(
       "sap_references",
@@ -57,15 +64,19 @@ stage_function <- function(inputs, samples, community) {
       "derived", "bulk_pigments"
     ),
     dsr_screen = supp_table(
-      "dsr_screen",
-      dsr_screen(
-        read_input("disco_dsr_calls", inputs),
-        module_completeness(c(input_path("kegg_modules_gtdb", inputs), input_path("kegg_modules_other", inputs)),
-                            "M00596"),
-        community_data
-      ),
+      "dsr_screen", screen,
       "DiSCo Dsr classifications and M00596 completeness of screened references",
-      "derived", c("disco_dsr_calls", "kegg_modules_gtdb", "kegg_modules_other", "lca_summary", "mapping_summary")
+      "derived", dsr_inputs
+    ),
+    dsr_shares = supp_table(
+      "dsr_shares", dsr_shares(community_data, contributors, paper_key, read_input("geochemistry_compilation", inputs)),
+      "Share of selected oxidative Dsr references by sample and damage fraction",
+      "derived", c(dsr_inputs, "geochemistry_compilation", "sample_metadata")
+    ),
+    dsr_contributors = supp_table(
+      "dsr_contributors", contributors,
+      "Selected oxidative Dsr references by sample and damage fraction",
+      "derived", dsr_inputs
     ),
     oxygen_sensitivity = supp_table(
       "oxygen_sensitivity",

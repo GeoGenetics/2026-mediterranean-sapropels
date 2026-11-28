@@ -27,7 +27,7 @@ supplementary_numbers <- c(
   damage_assignments = "4", community_detailed = "4",
   sourcetracker_global = "5", sourcetracker_s5 = "5", sourcetracker_event_ranges = "5",
   sourcetracker_mediterranean = "5", sourcetracker_accessions = "5b",
-  bulk_pigments = "6", dsr_screen = "7a",
+  bulk_pigments = "6", dsr_screen = "7a", dsr_shares = "7b", dsr_contributors = "7c",
   viral_references = "8", viral_hosts = "8", viral_hosts_iphop = "8a", viral_selected_functions = "8b",
   viral_authentication = "8c", viral_proteins = "8d", viral_hosts_paper = "8e",
   viral_host_universes = "8f", viral_family_counts = "8g",

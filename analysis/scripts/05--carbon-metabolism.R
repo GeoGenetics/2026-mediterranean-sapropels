@@ -1,6 +1,7 @@
 # 05 - Carbon metabolism: bulk pigments (Supplementary Table 6), the Dsr screen
-# (Supplementary Table 7a), SAP predictions of reference genomes (Supplementary
-# Table 9), damaged-read CAZy support (Supplementary Table 10a),
+# and selected oxidative Dsr references (Supplementary Tables 7a-7c), SAP
+# predictions of reference genomes (Supplementary Table 9), damaged-read CAZy
+# support (Supplementary Table 10a),
 # abundance-weighted CAZy copies of reference genomes (Supplementary Table 10b),
 # oxygen-signature sensitivity (Supplementary Table 11), taxonomic turnover and
 # functional recurrence (Supplementary Table 12, from the outputs of 06b-06d),

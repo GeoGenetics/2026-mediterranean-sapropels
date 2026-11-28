@@ -137,3 +137,35 @@ dsr_screen <- function(calls, completeness, community) {
                relationship = "one-to-one", unmatched = c(x = "error", y = "drop")) |>
     transmute(reference, genus, completeness, passes = completeness >= 0.9, disco_result, dsra, dsrb)
 }
+
+# Abundance of each selected oxidative Dsr reference (oxidative DsrA and DsrB,
+# M00596 completeness >= 0.9) by sample and damage fraction, with its share of
+# the archaeal and bacterial abundance of that fraction.
+dsr_contributors <- function(community, screen) {
+  selected <- filter(screen, passes, dsra == "Oxidative", dsrb == "Oxidative")$reference
+  community |>
+    filter(domain %in% c("d__Archaea", "d__Bacteria")) |>
+    summarise(abundance = sum(abundance), .by = c(label, is_dmg, reference)) |>
+    mutate(total = sum(abundance), .by = c(label, is_dmg)) |>
+    filter(reference %in% selected) |>
+    transmute(sample = label, fraction = is_dmg, reference, abundance, share = 100 * abundance / total)
+}
+
+# Share of each sample fraction contributed by the selected oxidative Dsr
+# references, with the event, age and redox proxies of the sample.
+dsr_shares <- function(community, contributors, key, geochemistry) {
+  community |>
+    filter(domain %in% c("d__Archaea", "d__Bacteria")) |>
+    summarise(total = sum(abundance), .by = c(label, is_dmg)) |>
+    rename(sample = label, fraction = is_dmg) |>
+    left_join(summarise(contributors, abundance = sum(abundance), .by = c(sample, fraction)),
+              by = c("sample", "fraction"), relationship = "one-to-one") |>
+    mutate(abundance = coalesce(abundance, 0), share = 100 * abundance / total) |>
+    inner_join(distinct(key, sample = internal_name_by_dom, event = specific_feature, age_ka = estimated_age_ka_bp),
+               by = "sample", relationship = "many-to-one") |>
+    inner_join(transmute(geochemistry, sample = sub(" ", "_", Sample), toc = `TOC (%)*`,
+                         mo_al = `Mo/Al (x10000)`, v_al = `V/Al (x10000)`),
+               by = "sample", relationship = "many-to-one") |>
+    select(sample, fraction, abundance, total, share, event, age_ka, toc, mo_al, v_al) |>
+    arrange(fraction, sample)
+}

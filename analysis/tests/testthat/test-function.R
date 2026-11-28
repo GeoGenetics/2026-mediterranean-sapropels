@@ -44,3 +44,20 @@ test_that("selected viral functions count the reference-authenticated subset and
   expect_equal(unlist(out[c("proteins_also", "intervals_also", "conflicting")]), c(1, 1, 1), ignore_attr = TRUE)
   expect_equal(out$events_also, "S1")
 })
+
+test_that("Dsr shares keep fractions without selected references and use prokaryote totals", {
+  community <- tibble::tibble(
+    label = "A", is_dmg = c("Damaged", "Damaged", "Damaged", "Non-damaged"),
+    domain = c("d__Bacteria", "d__Bacteria", "d__Eukaryota", "d__Archaea"),
+    reference = c("r1", "r2", "e1", "r3"), abundance = c(10, 30, 100, 5)
+  )
+  screen <- tibble::tibble(reference = c("r1", "r3"), passes = c(TRUE, FALSE), dsra = "Oxidative", dsrb = "Oxidative")
+  key <- tibble::tibble(internal_name_by_dom = c("A", "A"), specific_feature = "Sapropel1", estimated_age_ka_bp = 9.3)
+  geochemistry <- tibble::tibble(Sample = "A", `TOC (%)*` = 1, `Mo/Al (x10000)` = 2, `V/Al (x10000)` = 3)
+  contributors <- dsr_contributors(community, screen)
+  expect_equal(contributors$share, 25)
+  out <- dsr_shares(community, contributors, key, geochemistry)
+  expect_equal(out$fraction, c("Damaged", "Non-damaged"))
+  expect_equal(out$total, c(40, 5))
+  expect_equal(out$share, c(25, 0))
+})

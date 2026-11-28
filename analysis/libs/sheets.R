@@ -229,6 +229,26 @@ sheet_specs <- function(sample_key) {
       )
     ),
     sheet(
+      "7b - Dsr share", "dsr_shares",
+      "Supplementary Table 7b. Share of selected oxidative Dsr references by sample",
+      "Share of the damaged and non-damaged fractions of each sample contributed by the selected oxidative Dsr references of Supplementary Table 7a. NS, non-sapropel interval.",
+      c(
+        Sample = "sample", Fraction = "fraction", `Abundance of selected oxidative Dsr references` = "abundance",
+        `Total abundance` = "total", `Selected oxidative Dsr references (%)` = "share", Event = "event",
+        `Age (ka)` = "age_ka", `TOC (%)` = "toc", `Mo/Al (×10,000)` = "mo_al", `V/Al (×10,000)` = "v_al"
+      ),
+      \(data) dplyr::mutate(data, event = event_label(event))
+    ),
+    sheet(
+      "7c - Dsr contributors", "dsr_contributors",
+      "Supplementary Table 7c. Selected oxidative Dsr references by sample",
+      "Abundance of each selected oxidative Dsr reference (Supplementary Table 7a) in the damaged and non-damaged fractions of each sample. Share of sample fraction is the reference's abundance as a percentage of the total abundance of that fraction (Supplementary Table 7b).",
+      c(
+        Sample = "sample", Fraction = "fraction", Reference = "reference", Abundance = "abundance",
+        `Share of sample fraction (%)` = "share"
+      )
+    ),
+    sheet(
       "8a - Viral hosts", "viral_hosts_iphop",
       "Supplementary Table 8a. Predicted prokaryotic hosts of viral references",
       "Viral references detected in the study intervals with a prokaryotic host predicted by iPHoP (host genus model). For each reference the prediction with the highest confidence score is given; references with tied top scores are listed in Supplementary Table 8i. Number of top-score rows is the number of iPHoP predictions that share the highest confidence score. p__Viruses marks viral references without a phylum assignment.",

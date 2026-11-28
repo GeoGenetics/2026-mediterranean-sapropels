@@ -1,0 +1,26 @@
+# R 4.2.2 and the system libraries the R packages build against. The R
+# packages themselves are installed at the versions in package-versions.tsv:
+#
+#   mamba env create -f environment.yml
+#   conda activate mediterranean-sapropels
+#   Rscript .scripts/install-packages.R
+name: mediterranean-sapropels
+channels:
+  - conda-forge
+dependencies:
+  - r-base=4.2.2
+  - r-remotes
+  - compilers
+  - make
+  - pkg-config
+  - cairo
+  - fontconfig
+  - freetype
+  - fribidi
+  - harfbuzz
+  - libcurl
+  - libjpeg-turbo
+  - libpng
+  - libtiff
+  - libxml2
+  - openssl

@@ -18,7 +18,8 @@ DNA from eastern Mediterranean sapropels, authenticated by DNA damage.
 │   ├── inputs.tsv          # every input of the supplementary tables with its SHA-256
 │   ├── figure-inputs.tsv   # every input of Fig. 2 with its SHA-256
 │   ├── package-versions.tsv
-│   └── .scripts/           # packaging utilities (build-archives.sh, subset_inputs.R, hash_inputs.sh)
+│   ├── environment.yml     # R 4.2.2 and system libraries (conda)
+│   └── .scripts/           # packaging utilities (build-archives.sh, subset_inputs.R, hash_inputs.sh, install-packages.R)
 └── wf/
     ├── taxonomy/           # read preprocessing, Bowtie2 mapping, filterBAM, metaDMG-cpp LCA and damage
     ├── derep/              # fqdup read dereplication, input of the function workflow
@@ -65,7 +66,7 @@ outputs and tests.
 | `02--community-damage.R` | Damage and community | Supplementary Tables 4, 4b and 4c; Fig. 1a,b |
 | `03--sourcetracker.R` | Source tracking | Supplementary Tables 5 and 5b; Fig. 1d; Extended Data Fig. 3 |
 | `04--viruses.R` | Viruses | Supplementary Tables 8a–8i; Fig. 5a, b and d |
-| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 6, 7a, 9, 10a, 10b, 11 and 12; Figs 3 and 4; Extended Data Figs 4–6 |
+| `05--carbon-metabolism.R` | Carbon metabolism | Supplementary Tables 6, 7a–7c, 9, 10a, 10b, 11 and 12; Figs 3 and 4; Extended Data Figs 4–6 |
 | `06a--damaged-abundance.R` | Taxonomic turnover and functional recurrence | damaged prokaryote abundance per library (outputs distributed, see below) |
 | `06b--module-permutation-nulls.R` | | KEGG module trait-label permutation tests and event-pair distances (Supplementary Table 12c, e, f) |
 | `06c--read-level-permutation-nulls.R` | | read-level (DART KEGG) version of the 06b tests (Supplementary Table 12d) |
@@ -110,11 +111,17 @@ damaged KEGG proteins.
 
 ## Requirements
 
-- R 4.2.2 with the package versions in `analysis/package-versions.tsv`
+- R 4.2.2 with the package versions in `analysis/package-versions.tsv`.
+  From `analysis/`: `mamba env create -f environment.yml`, `conda activate
+  mediterranean-sapropels`, then `Rscript .scripts/install-packages.R`.
 - Snakemake ≥ 6.0, conda/mamba
 - DART: <https://github.com/genomewalker/dart>
 - fqdup: <https://github.com/genomewalker/fqdup>
 - metaDMG-cpp: <https://github.com/metaDMG-dev/metaDMG-cpp>
+
+## License
+
+MIT (see `LICENSE`).
 
 ## Citation
 
