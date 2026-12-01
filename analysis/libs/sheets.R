@@ -113,9 +113,9 @@ sheet_specs <- function(sample_key) {
       NULL
     ),
     sheet(
-      "2 - Sequencing", "sequencing_summary",
+      "2 - Sequencing", c("sequencing_summary", "read_funnel"),
       "Supplementary Table 2. Sequencing and read-processing summary",
-      "One row per sequencing library. Sample gives the core and depth interval (GeoB station-core_top-bottom cm); libraries ending in NC or NL are negative controls. Read counts and lengths are given after initial processing, after read extension and after dereplication. Record reduction is the percentage decrease from the initial to the dereplicated read count; extension is the increase in mean read length.",
+      "One row per sequencing library. Sample gives the core and depth interval (GeoB station-core_top-bottom cm); libraries ending in NC or NL are negative controls. Read counts and lengths are given after initial processing, after read extension and after dereplication. Record reduction is the percentage decrease from the initial to the dereplicated read count; extension is the increase in mean read length. The last columns follow the dereplicated reads through taxonomic profiling, as counts and as percentages of the dereplicated read count. Reassigned reads aligned with Bowtie2 to references holding at least three reads, with a read ANI of at least 92%, after each read was reassigned to a single reference (filterBAM reassign). Filtered reads are the reads of the filtered alignment (filterBAM reference filters, including a read ANI of at least 94%) assigned taxonomically by LCA. Profiled reads belong to the prokaryotic and viral references that remained after removing control contaminants (Supplementary Table 3) and eukaryotic references (Supplementary Table 4b), that passed the coverage filters (normalised entropy > 0.6, breadth > 0.01, observed/expected breadth ≥ 0.75) and that have a damage fit; these are the references of Supplementary Table 4. Profiled columns are blank for libraries without damage fits: negative controls and replicate libraries replaced by a deeper library of the same sample.",
       c(
         Library = "label", Sample = "sample",
         `Initial read count` = "num_seqs_initial", `Initial total length (bp)` = "sum_len_initial",
@@ -126,9 +126,14 @@ sheet_specs <- function(sample_key) {
         `Dereplicated read count` = "num_seqs_derep",
         `Dereplicated total length (bp)` = "sum_len_derep",
         `Dereplicated mean read length (bp)` = "avg_len_derep",
-        `Record reduction (%)` = "record_reduction_percent", `Extension (bp)` = "extension_bp"
+        `Record reduction (%)` = "record_reduction_percent", `Extension (bp)` = "extension_bp",
+        `Reassigned reads` = "reads_reassigned", `Reassigned reads (%)` = "reads_reassigned_percent",
+        `Filtered reads` = "reads_filtered", `Filtered reads (%)` = "reads_filtered_percent",
+        `Profiled reads` = "reads_profiled", `Profiled reads (%)` = "reads_profiled_percent",
+        `Profiled references` = "references_profiled"
       ),
-      \(data) data |>
+      \(data) data$sequencing_summary |>
+        dplyr::left_join(data$read_funnel, by = "label", relationship = "one-to-one") |>
         dplyr::left_join(library_samples, by = "label", relationship = "many-to-one") |>
         dplyr::arrange(is.na(sample), sample, label) |>
         dplyr::mutate(sample = dplyr::coalesce(sample, "Negative control"))
@@ -411,8 +416,14 @@ sheet_specs <- function(sample_key) {
   )
 }
 
+# A tab drawn from several tables gets them as a named list.
 sheet_data <- function(spec, tables) {
-  data <- spec$prepare(tables[[spec$table]]$data)
+  data <- if (length(spec$table) == 1) {
+    tables[[spec$table]]$data
+  } else {
+    purrr::map(purrr::set_names(spec$table), \(id) tables[[id]]$data)
+  }
+  data <- spec$prepare(data)
   if (is.null(spec$columns)) data else dplyr::select(data, dplyr::all_of(spec$columns))
 }
 

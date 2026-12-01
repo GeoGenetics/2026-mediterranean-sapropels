@@ -70,6 +70,36 @@ community_detail <- function(damage_classes, sample_key) {
     select(-name, -subspecies)
 }
 
+# Reads kept at each profiling step, by library. After reassignment each read
+# is assigned to a single reference, so read counts add up across references.
+# The LCA root holds every read of the filtered alignment, before control
+# contaminants are removed. Profiled references are the damage-classified rows
+# (Supplementary Table 4 for the libraries used in the paper); libraries
+# without damage fits (removed replicates, controls) have no profiled values.
+read_funnel <- function(sequencing, mapping, lca, damage_classes) {
+  steps <- list(
+    mapping |>
+      mutate(label = parse_library_label(label)) |>
+      summarise(reads_reassigned = sum(n_reads), .by = label),
+    lca |>
+      filter(name == "root") |>
+      select(label, reads_filtered = n_reads),
+    damage_classes |>
+      summarise(reads_profiled = sum(n_reads), references_profiled = n(), .by = label)
+  )
+  purrr::reduce(steps, \(x, y) left_join(x, y, by = "label", relationship = "one-to-one"),
+                .init = select(sequencing, label, num_seqs_derep)) |>
+    mutate(
+      across(c(reads_reassigned, reads_filtered), \(x) coalesce(x, 0)),
+      across(
+        c(reads_reassigned, reads_filtered, reads_profiled),
+        \(x) if_else(num_seqs_derep > 0, 100 * x / num_seqs_derep, NA_real_),
+        .names = "{.col}_percent"
+      )
+    ) |>
+    select(-num_seqs_derep)
+}
+
 # Eukaryote species by library with their damage fit. Species without a fit
 # are kept (status "no_damage_fit"); bad fits keep no damage value.
 recover_eukaryote_damage <- function(taxonomy_euk, fits, sample_key) {

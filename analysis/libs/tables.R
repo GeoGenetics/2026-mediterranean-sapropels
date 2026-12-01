@@ -22,7 +22,7 @@ supp_table <- function(id, data, title, kind, inputs, note = "") {
 # Tables not cited in the manuscript have no number.
 supplementary_numbers <- c(
   geochemistry = "1", core_reflectance = "1b", hires_organic_matter = "1c",
-  sample_key = "2", removed_libraries = "2", sequencing_summary = "2",
+  sample_key = "2", removed_libraries = "2", sequencing_summary = "2", read_funnel = "2",
   control_taxa = "3", control_contaminants = "3", control_contaminant_lineage = "3",
   damage_assignments = "4", community_detailed = "4",
   sourcetracker_global = "5", sourcetracker_s5 = "5", sourcetracker_event_ranges = "5",

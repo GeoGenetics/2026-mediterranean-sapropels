@@ -11,12 +11,11 @@ stage_community <- function(inputs, samples) {
     split_eukaryotes()
 
   fits <- read_input("damage_fits_subspecies", inputs)
-  references <- annotate_references(
-    taxonomy$noeuk,
-    filter_mapping(read_input("mapping_summary", inputs))
-  )
+  mapping <- read_input("mapping_summary", inputs)
+  references <- annotate_references(taxonomy$noeuk, filter_mapping(mapping))
   damage <- classify_damage(references, fits, damage_threshold(fits))
   paper_key <- filter(samples$sample_key, !label %in% samples$removed)
+  funnel <- read_funnel(samples$tables$sequencing_summary$data, mapping, lca, damage)
 
   euk_key <- paper_key |>
     transmute(label, sample = internal_name_by_dom, age, specific_feature, label_fig)
@@ -32,6 +31,12 @@ stage_community <- function(inputs, samples) {
       "Reference damage fits and damaged/non-damaged classes, all libraries",
       "derived", prok_inputs,
       "Damaged: good fit and A_b above the upper quartile of good fits in MED-2021-1."
+    ),
+    read_funnel = supp_table(
+      "read_funnel", funnel,
+      "Reads retained at each profiling step, by library",
+      "derived", c(prok_inputs, "seqkit_derep"),
+      "Percentages are of the dereplicated read count."
     ),
     community_detailed = supp_table(
       "community_detailed", fix_viral_taxonomy(community_detail(damage, paper_key)),
